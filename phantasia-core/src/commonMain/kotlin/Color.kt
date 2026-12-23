@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Kazimierz Pogoda / Xemantic
+ * Copyright 2026 Kazimierz Pogoda / Xemantic
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,14 +14,19 @@
  * limitations under the License.
  */
 
-// TODO replace with your package
-package com.xemantic.template.kotlin.multiplatform
+package com.xemantic.phantasia
 
-// TODO replace with your code
-public object Foo {
-    public const val BAR: String = "buzz"
-}
+/**
+ * An opaque color, its components being the ones of sRGB, from `0` to `1`.
+ */
+public data class Color(
+    public val red: Float,
+    public val green: Float,
+    public val blue: Float
+) {
 
-public fun main() {
-    print("Hello World!")
+    public companion object {
+        public val BLACK: Color = Color(0f, 0f, 0f)
+    }
+
 }

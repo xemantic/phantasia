@@ -1,53 +1,58 @@
-# xemantic-project-template
+# phantasia
 
-A template repository for Xemantic's Kotlin multiplatform projects
+A Kotlin multiplatform scene model and DSL, displayed by pluggable renderers
 
-[//]: # (TODO replace title and description)
+[<img alt="Maven Central Version" src="https://img.shields.io/maven-central/v/com.xemantic.phantasia/phantasia-core">](https://central.sonatype.com/artifact/com.xemantic.phantasia/phantasia-core)
+[<img alt="GitHub Release Date" src="https://img.shields.io/github/release-date/xemantic/phantasia">](https://github.com/xemantic/phantasia/releases)
+[<img alt="license" src="https://img.shields.io/github/license/xemantic/phantasia?color=blue">](https://github.com/xemantic/phantasia/blob/main/LICENSE)
 
-[//]: # (TODO for the shileds below, replace com.xemantic.template group and xemantic-project-template artifactId)
+[<img alt="GitHub Actions Workflow Status" src="https://img.shields.io/github/actions/workflow/status/xemantic/phantasia/build-main.yml">](https://github.com/xemantic/phantasia/actions/workflows/build-main.yml)
+[<img alt="GitHub branch check runs" src="https://img.shields.io/github/check-runs/xemantic/phantasia/main">](https://github.com/xemantic/phantasia/actions/workflows/build-main.yml)
+[<img alt="GitHub commits since latest release" src="https://img.shields.io/github/commits-since/xemantic/phantasia/latest">](https://github.com/xemantic/phantasia/commits/main/)
+[<img alt="GitHub last commit" src="https://img.shields.io/github/last-commit/xemantic/phantasia">](https://github.com/xemantic/phantasia/commits/main/)
 
-[<img alt="Maven Central Version" src="https://img.shields.io/maven-central/v/com.xemantic.template/xemantic-project-template">](https://central.sonatype.com/artifact/com.xemantic.template/xemantic-project-template)
-[<img alt="GitHub Release Date" src="https://img.shields.io/github/release-date/xemantic/xemantic-project-template">](https://github.com/xemantic/xemantic-project-template/releases)
-[<img alt="license" src="https://img.shields.io/github/license/xemantic/xemantic-project-template?color=blue">](https://github.com/xemantic/xemantic-project-template/blob/main/LICENSE)
-
-[<img alt="GitHub Actions Workflow Status" src="https://img.shields.io/github/actions/workflow/status/xemantic/xemantic-project-template/build-main.yml">](https://github.com/xemantic/xemantic-project-template/actions/workflows/build-main.yml)
-[<img alt="GitHub branch check runs" src="https://img.shields.io/github/check-runs/xemantic/xemantic-project-template/main">](https://github.com/xemantic/xemantic-project-template/actions/workflows/build-main.yml)
-[<img alt="GitHub commits since latest release" src="https://img.shields.io/github/commits-since/xemantic/xemantic-project-template/latest">](https://github.com/xemantic/xemantic-project-template/commits/main/)
-[<img alt="GitHub last commit" src="https://img.shields.io/github/last-commit/xemantic/xemantic-project-template">](https://github.com/xemantic/xemantic-project-template/commits/main/)
-
-[<img alt="GitHub contributors" src="https://img.shields.io/github/contributors/xemantic/xemantic-project-template">](https://github.com/xemantic/xemantic-project-template/graphs/contributors)
-[<img alt="GitHub commit activity" src="https://img.shields.io/github/commit-activity/t/xemantic/xemantic-project-template">](https://github.com/xemantic/xemantic-project-template/commits/main/)
-[<img alt="GitHub code size in bytes" src="https://img.shields.io/github/languages/code-size/xemantic/xemantic-project-template">]()
-[<img alt="GitHub Created At" src="https://img.shields.io/github/created-at/xemantic/xemantic-project-template">](https://github.com/xemantic/xemantic-project-template/commits)
-[<img alt="kotlin version" src="https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fxemantic%2Fxemantic-project-template%2Fmain%2Fgradle%2Flibs.versions.toml&query=versions.kotlin&label=kotlin">](https://kotlinlang.org/docs/releases.html)
+[<img alt="GitHub contributors" src="https://img.shields.io/github/contributors/xemantic/phantasia">](https://github.com/xemantic/phantasia/graphs/contributors)
+[<img alt="GitHub commit activity" src="https://img.shields.io/github/commit-activity/t/xemantic/phantasia">](https://github.com/xemantic/phantasia/commits/main/)
+[<img alt="GitHub code size in bytes" src="https://img.shields.io/github/languages/code-size/xemantic/phantasia">]()
+[<img alt="GitHub Created At" src="https://img.shields.io/github/created-at/xemantic/phantasia">](https://github.com/xemantic/phantasia/commits)
+[<img alt="kotlin version" src="https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fxemantic%2Fphantasia%2Fmain%2Fgradle%2Flibs.versions.toml&query=versions.kotlin&label=kotlin">](https://kotlinlang.org/docs/releases.html)
 [<img alt="discord users online" src="https://img.shields.io/discord/811561179280965673">](https://discord.gg/vQktqqN2Vn)
 [![Bluesky](https://img.shields.io/badge/Bluesky-0285FF?logo=bluesky&logoColor=fff)](https://bsky.app/profile/xemantic.com)
 
-## Why?
+## Modules
 
-Creating new gradle projects, with all the conventions we are using at [Xemantic](https://xemantic.com), might be a hassle.
+| Module | Targets | What it is |
+|--------|---------|------------|
+| [phantasia-core](phantasia-core) | all | the scene model, and the DSL describing a scene |
+| [phantasia-filament](phantasia-filament) | JVM | renders a scene with [Google Filament](https://github.com/google/filament), through [filament-kmp](https://github.com/Erkko68/filament-kmp) |
+| [phantasia-demo-desktop](phantasia-demo-desktop) | JVM | a desktop application displaying a scene in a window, not published |
 
-[//]: # (TODO replace with the rationale behind the new project)
-
-[//]: # (TODO everything starting from here can be removed in your project)
+On macOS Filament renders with Metal, on Windows and Linux with Vulkan.
 
 ## Usage
-
-> [!NOTE]
-> There is no value in using this project directly as a dependency, however the usage section is included, so you can replace it with your project dependency:
 
 In `build.gradle.kts` add:
 
 ```kotlin
 dependencies {
-    implementation("com.xemantic.template:xemantic-project-template:0.1.0")
+    implementation("com.xemantic.phantasia:phantasia-filament:0.1.0")
 }
 ```
 
-## How?
+Describe a scene:
 
-1. When creating new GitHub project choose this repository as a template
-2. Follow the [CHECKLIST](CHECKLIST.md)
+```kotlin
+val scene = scene {
+    background = Color(0.2f, 0.4f, 0.8f)
+}
+```
+
+and render it with a `FilamentRenderer`,
+see [Main.kt](phantasia-demo-desktop/src/main/kotlin/Main.kt) for a complete example, which is started with:
+
+```shell
+./gradlew :phantasia-demo-desktop:run
+```
 
 ## Development
 

@@ -76,6 +76,15 @@ see [DEVELOPMENT.md](DEVELOPMENT.md#markdown-soft-wrapping-in-the-ide) for how t
 - ABI validation uses the Kotlin Gradle plugin's built-in `abiValidation()`, not the standalone binary-compatibility-validator plugin, so `apiDump` / `apiCheck` do not exist —
   after an intended public API change run `./gradlew updateKotlinAbi`, which rewrites both `api/*.api` (JVM) and `api/*.klib.api` (all non-JVM targets); `check` runs `checkKotlinAbi`.
 
+- A Kotlin Gradle plugin applied by a module (`kotlin.jvm`, `kotlin.multiplatform`) has to be declared with `apply false` in the root `build.gradle.kts`:
+  `build-logic` already puts the Kotlin Gradle plugin on the classpath, so a module requesting it with a version on its own fails with
+  `the plugin is already on the classpath with an unknown version`.
+- filament-kmp publishes no `macosArm64` target (checked with 0.12.1), so `phantasia-filament` has none, although `phantasia-core` does:
+  Metal on macOS is reached through the JVM target.
+- A failed precondition of Filament aborts the process instead of throwing, so a test run ends with exit value 134, and the reason only in its output:
+  met with an engine used from another thread than its own, or destroyed before what was made with it.
+- A test of `phantasia-filament` creates its engine with `Backend.NOOP`, as the machines of the workflows have no graphics card.
+  One asserting on pixels returns early anywhere but on macOS, so it never runs in the workflows: run `jvmTest` on a Mac after a change to what is drawn.
 - The Gradle configuration cache is enabled (`gradle.properties`), so a task action (`doLast { … }`) must not call a function declared in the build script — the script object is not serializable.
   Inline the logic or move the helper into `buildSrc` / an included build, and register tasks with `tasks.register(...)` rather than the `by tasks.registering` delegate.
 - A `Regex` used with `matches()` in `commonMain` must be explicitly anchored (`^(?:a|b)$`) when it contains a top-level alternation:

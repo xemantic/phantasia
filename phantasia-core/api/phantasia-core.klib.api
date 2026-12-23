@@ -1,0 +1,48 @@
+// Klib ABI Dump
+// Targets: [androidNativeArm32, androidNativeArm64, androidNativeX64, androidNativeX86, iosArm64, iosSimulatorArm64, iosX64, js, linuxArm64, linuxX64, macosArm64, mingwX64, tvosArm64, tvosSimulatorArm64, wasmJs, wasmWasi, watchosArm64, watchosDeviceArm64, watchosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.xemantic.phantasia:phantasia-core>
+open annotation class com.xemantic.phantasia/SceneDsl : kotlin/Annotation { // com.xemantic.phantasia/SceneDsl|null[0]
+    constructor <init>() // com.xemantic.phantasia/SceneDsl.<init>|<init>(){}[0]
+}
+
+final class com.xemantic.phantasia/Color { // com.xemantic.phantasia/Color|null[0]
+    constructor <init>(kotlin/Float, kotlin/Float, kotlin/Float) // com.xemantic.phantasia/Color.<init>|<init>(kotlin.Float;kotlin.Float;kotlin.Float){}[0]
+
+    final val blue // com.xemantic.phantasia/Color.blue|{}blue[0]
+        final fun <get-blue>(): kotlin/Float // com.xemantic.phantasia/Color.blue.<get-blue>|<get-blue>(){}[0]
+    final val green // com.xemantic.phantasia/Color.green|{}green[0]
+        final fun <get-green>(): kotlin/Float // com.xemantic.phantasia/Color.green.<get-green>|<get-green>(){}[0]
+    final val red // com.xemantic.phantasia/Color.red|{}red[0]
+        final fun <get-red>(): kotlin/Float // com.xemantic.phantasia/Color.red.<get-red>|<get-red>(){}[0]
+
+    final fun component1(): kotlin/Float // com.xemantic.phantasia/Color.component1|component1(){}[0]
+    final fun component2(): kotlin/Float // com.xemantic.phantasia/Color.component2|component2(){}[0]
+    final fun component3(): kotlin/Float // com.xemantic.phantasia/Color.component3|component3(){}[0]
+    final fun copy(kotlin/Float = ..., kotlin/Float = ..., kotlin/Float = ...): com.xemantic.phantasia/Color // com.xemantic.phantasia/Color.copy|copy(kotlin.Float;kotlin.Float;kotlin.Float){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.phantasia/Color.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.xemantic.phantasia/Color.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.xemantic.phantasia/Color.toString|toString(){}[0]
+
+    final object Companion { // com.xemantic.phantasia/Color.Companion|null[0]
+        final val BLACK // com.xemantic.phantasia/Color.Companion.BLACK|{}BLACK[0]
+            final fun <get-BLACK>(): com.xemantic.phantasia/Color // com.xemantic.phantasia/Color.Companion.BLACK.<get-BLACK>|<get-BLACK>(){}[0]
+    }
+}
+
+final class com.xemantic.phantasia/Scene { // com.xemantic.phantasia/Scene|null[0]
+    final val background // com.xemantic.phantasia/Scene.background|{}background[0]
+        final fun <get-background>(): com.xemantic.phantasia/Color // com.xemantic.phantasia/Scene.background.<get-background>|<get-background>(){}[0]
+}
+
+final class com.xemantic.phantasia/SceneBuilder { // com.xemantic.phantasia/SceneBuilder|null[0]
+    final var background // com.xemantic.phantasia/SceneBuilder.background|{}background[0]
+        final fun <get-background>(): com.xemantic.phantasia/Color // com.xemantic.phantasia/SceneBuilder.background.<get-background>|<get-background>(){}[0]
+        final fun <set-background>(com.xemantic.phantasia/Color) // com.xemantic.phantasia/SceneBuilder.background.<set-background>|<set-background>(com.xemantic.phantasia.Color){}[0]
+}
+
+final fun com.xemantic.phantasia/scene(kotlin/Function1<com.xemantic.phantasia/SceneBuilder, kotlin/Unit>): com.xemantic.phantasia/Scene // com.xemantic.phantasia/scene|scene(kotlin.Function1<com.xemantic.phantasia.SceneBuilder,kotlin.Unit>){}[0]

@@ -1,0 +1,6 @@
+public final class com/xemantic/phantasia/filament/FilamentRenderer : java/lang/AutoCloseable {
+	public fun <init> (Lio/github/erkko68/filament/Engine;Lio/github/erkko68/filament/SwapChain;)V
+	public fun close ()V
+	public final fun render (Lcom/xemantic/phantasia/Scene;II)Z
+}
+

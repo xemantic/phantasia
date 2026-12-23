@@ -1,0 +1,36 @@
+public final class com/xemantic/phantasia/Color {
+	public static final field Companion Lcom/xemantic/phantasia/Color$Companion;
+	public fun <init> (FFF)V
+	public final fun component1 ()F
+	public final fun component2 ()F
+	public final fun component3 ()F
+	public final fun copy (FFF)Lcom/xemantic/phantasia/Color;
+	public static synthetic fun copy$default (Lcom/xemantic/phantasia/Color;FFFILjava/lang/Object;)Lcom/xemantic/phantasia/Color;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBlue ()F
+	public final fun getGreen ()F
+	public final fun getRed ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/xemantic/phantasia/Color$Companion {
+	public final fun getBLACK ()Lcom/xemantic/phantasia/Color;
+}
+
+public final class com/xemantic/phantasia/Scene {
+	public final fun getBackground ()Lcom/xemantic/phantasia/Color;
+}
+
+public final class com/xemantic/phantasia/SceneBuilder {
+	public final fun getBackground ()Lcom/xemantic/phantasia/Color;
+	public final fun setBackground (Lcom/xemantic/phantasia/Color;)V
+}
+
+public abstract interface annotation class com/xemantic/phantasia/SceneDsl : java/lang/annotation/Annotation {
+}
+
+public final class com/xemantic/phantasia/SceneKt {
+	public static final fun scene (Lkotlin/jvm/functions/Function1;)Lcom/xemantic/phantasia/Scene;
+}
+

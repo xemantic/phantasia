@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Kazimierz Pogoda / Xemantic
+ * Copyright 2026 Kazimierz Pogoda / Xemantic
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,21 +14,31 @@
  * limitations under the License.
  */
 
-// TODO replace with your package
-package com.xemantic.template.kotlin.multiplatform
+package com.xemantic.phantasia
 
-import com.xemantic.kotlin.test.have
-import com.xemantic.kotlin.test.should
+import com.xemantic.kotlin.test.assert
 import kotlin.test.Test
 
-// TODO replace with your code
-class HelloWorldTest {
+class SceneTest {
 
     @Test
-    fun `should have singleton object Foo with const BAR equal to buzz`() {
-        Foo should {
-            have(BAR == "buzz")
+    fun `should have black background by default`() {
+        // when
+        val scene = scene {}
+
+        // then
+        assert(scene.background == Color.BLACK)
+    }
+
+    @Test
+    fun `should have the background described with the DSL`() {
+        // when
+        val scene = scene {
+            background = Color(0.2f, 0.4f, 0.8f)
         }
+
+        // then
+        assert(scene.background == Color(0.2f, 0.4f, 0.8f))
     }
 
 }
