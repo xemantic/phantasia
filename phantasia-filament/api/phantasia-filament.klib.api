@@ -1,0 +1,37 @@
+// Klib ABI Dump
+// Targets: [wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.xemantic.phantasia:phantasia-filament>
+final class com.xemantic.phantasia.filament/CompiledShaders : com.xemantic.phantasia.filament/Shaders { // com.xemantic.phantasia.filament/CompiledShaders|null[0]
+    final fun toJson(): kotlin/String // com.xemantic.phantasia.filament/CompiledShaders.toJson|toJson(){}[0]
+
+    final object Companion { // com.xemantic.phantasia.filament/CompiledShaders.Companion|null[0]
+        final fun fromJson(kotlin/String): com.xemantic.phantasia.filament/CompiledShaders // com.xemantic.phantasia.filament/CompiledShaders.Companion.fromJson|fromJson(kotlin.String){}[0]
+    }
+}
+
+final class com.xemantic.phantasia.filament/FilamentRenderer : kotlin/AutoCloseable { // com.xemantic.phantasia.filament/FilamentRenderer|null[0]
+    constructor <init>(io.github.erkko68.filament/Engine, io.github.erkko68.filament/SwapChain, com.xemantic.phantasia.filament/Shaders = ...) // com.xemantic.phantasia.filament/FilamentRenderer.<init>|<init>(io.github.erkko68.filament.Engine;io.github.erkko68.filament.SwapChain;com.xemantic.phantasia.filament.Shaders){}[0]
+
+    final fun close() // com.xemantic.phantasia.filament/FilamentRenderer.close|close(){}[0]
+    final fun render(com.xemantic.phantasia/Scene, kotlin/Int, kotlin/Int, com.xemantic.phantasia/Camera = ..., kotlin.time/Duration = ...): kotlin/Boolean // com.xemantic.phantasia.filament/FilamentRenderer.render|render(com.xemantic.phantasia.Scene;kotlin.Int;kotlin.Int;com.xemantic.phantasia.Camera;kotlin.time.Duration){}[0]
+}
+
+final class com.xemantic.phantasia.filament/MaterialCompiler : com.xemantic.phantasia.filament/Shaders { // com.xemantic.phantasia.filament/MaterialCompiler|null[0]
+    constructor <init>(io.github.erkko68.filament/Engine.Backend) // com.xemantic.phantasia.filament/MaterialCompiler.<init>|<init>(io.github.erkko68.filament.Engine.Backend){}[0]
+
+    final fun compile(com.xemantic.phantasia/Scene) // com.xemantic.phantasia.filament/MaterialCompiler.compile|compile(com.xemantic.phantasia.Scene){}[0]
+    final fun compiled(com.xemantic.phantasia/Scene): com.xemantic.phantasia.filament/CompiledShaders // com.xemantic.phantasia.filament/MaterialCompiler.compiled|compiled(com.xemantic.phantasia.Scene){}[0]
+
+    final object Companion { // com.xemantic.phantasia.filament/MaterialCompiler.Companion|null[0]
+        final fun forWeb(): com.xemantic.phantasia.filament/MaterialCompiler // com.xemantic.phantasia.filament/MaterialCompiler.Companion.forWeb|forWeb(){}[0]
+    }
+}
+
+sealed class com.xemantic.phantasia.filament/Shaders // com.xemantic.phantasia.filament/Shaders|null[0]
+
+final fun (io.github.erkko68.filament/Engine).com.xemantic.phantasia.filament/renderOffscreen(com.xemantic.phantasia/Scene, kotlin/Int, kotlin/Int, com.xemantic.phantasia/Camera = ..., com.xemantic.phantasia.filament/Shaders = ..., kotlin.time/Duration = ...): kotlin/ByteArray // com.xemantic.phantasia.filament/renderOffscreen|renderOffscreen@io.github.erkko68.filament.Engine(com.xemantic.phantasia.Scene;kotlin.Int;kotlin.Int;com.xemantic.phantasia.Camera;com.xemantic.phantasia.filament.Shaders;kotlin.time.Duration){}[0]

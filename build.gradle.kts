@@ -8,6 +8,8 @@ plugins {
     alias(libs.plugins.jreleaser)
     alias(libs.plugins.kotlin.jvm) apply false
     alias(libs.plugins.kotlin.multiplatform) apply false
+    alias(libs.plugins.kotlin.plugin.power.assert) apply false
+    alias(libs.plugins.kotlin.plugin.serialization) apply false
     alias(libs.plugins.maven.publish) apply false
     alias(libs.plugins.xemantic.conventions)
 }
@@ -45,6 +47,7 @@ allprojects {
 
 // the documentation of all the modules is aggregated by the root project
 dependencies {
+    dokka(project(":phantasia-api"))
     dokka(project(":phantasia-core"))
     dokka(project(":phantasia-filament"))
 }
@@ -126,7 +129,7 @@ versionCatalogUpdate {
     sortByKey = false
     keep {
         // plain version constants with no version.ref
-        versions = setOf("kotlinTarget", "javaTarget")
+        versions = setOf("kotlinTarget", "javaTarget", "binaryen")
         keepUnusedVersions = false
     }
 }

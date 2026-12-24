@@ -1,6 +1,36 @@
+public final class com/xemantic/phantasia/filament/CompiledShaders : com/xemantic/phantasia/filament/Shaders {
+	public static final field Companion Lcom/xemantic/phantasia/filament/CompiledShaders$Companion;
+	public final fun toJson ()Ljava/lang/String;
+}
+
+public final class com/xemantic/phantasia/filament/CompiledShaders$Companion {
+	public final fun fromJson (Ljava/lang/String;)Lcom/xemantic/phantasia/filament/CompiledShaders;
+}
+
 public final class com/xemantic/phantasia/filament/FilamentRenderer : java/lang/AutoCloseable {
-	public fun <init> (Lio/github/erkko68/filament/Engine;Lio/github/erkko68/filament/SwapChain;)V
+	public fun <init> (Lio/github/erkko68/filament/Engine;Lio/github/erkko68/filament/SwapChain;Lcom/xemantic/phantasia/filament/Shaders;)V
+	public synthetic fun <init> (Lio/github/erkko68/filament/Engine;Lio/github/erkko68/filament/SwapChain;Lcom/xemantic/phantasia/filament/Shaders;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun close ()V
-	public final fun render (Lcom/xemantic/phantasia/Scene;II)Z
+	public final fun render-9VgGkz4 (Lcom/xemantic/phantasia/Scene;IILcom/xemantic/phantasia/Camera;J)Z
+	public static synthetic fun render-9VgGkz4$default (Lcom/xemantic/phantasia/filament/FilamentRenderer;Lcom/xemantic/phantasia/Scene;IILcom/xemantic/phantasia/Camera;JILjava/lang/Object;)Z
+}
+
+public final class com/xemantic/phantasia/filament/MaterialCompiler : com/xemantic/phantasia/filament/Shaders {
+	public static final field Companion Lcom/xemantic/phantasia/filament/MaterialCompiler$Companion;
+	public fun <init> (Lio/github/erkko68/filament/Engine$Backend;)V
+	public final fun compile (Lcom/xemantic/phantasia/Scene;)V
+	public final fun compiled (Lcom/xemantic/phantasia/Scene;)Lcom/xemantic/phantasia/filament/CompiledShaders;
+}
+
+public final class com/xemantic/phantasia/filament/MaterialCompiler$Companion {
+	public final fun forWeb ()Lcom/xemantic/phantasia/filament/MaterialCompiler;
+}
+
+public final class com/xemantic/phantasia/filament/OffscreenKt {
+	public static final fun renderOffscreen-B8UsjHI (Lio/github/erkko68/filament/Engine;Lcom/xemantic/phantasia/Scene;IILcom/xemantic/phantasia/Camera;Lcom/xemantic/phantasia/filament/Shaders;J)[B
+	public static synthetic fun renderOffscreen-B8UsjHI$default (Lio/github/erkko68/filament/Engine;Lcom/xemantic/phantasia/Scene;IILcom/xemantic/phantasia/Camera;Lcom/xemantic/phantasia/filament/Shaders;JILjava/lang/Object;)[B
+}
+
+public abstract class com/xemantic/phantasia/filament/Shaders {
 }
 

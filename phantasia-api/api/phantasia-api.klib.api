@@ -1,0 +1,568 @@
+// Klib ABI Dump
+// Targets: [js, linuxArm64, linuxX64, macosArm64, mingwX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.xemantic.phantasia:phantasia-api>
+abstract interface com.xemantic.phantasia.api/Phantasia { // com.xemantic.phantasia.api/Phantasia|null[0]
+    abstract suspend fun execute(kotlin/String, kotlin/String = ..., kotlin/String? = ...): com.xemantic.phantasia.api/Execution // com.xemantic.phantasia.api/Phantasia.execute|execute(kotlin.String;kotlin.String;kotlin.String?){}[0]
+    abstract suspend fun export(kotlin/String = ..., kotlin/String = ...): kotlin/String // com.xemantic.phantasia.api/Phantasia.export|export(kotlin.String;kotlin.String){}[0]
+    abstract suspend fun keep(kotlin/String, kotlin/String = ...) // com.xemantic.phantasia.api/Phantasia.keep|keep(kotlin.String;kotlin.String){}[0]
+    abstract suspend fun look(): com.xemantic.phantasia.api/Look? // com.xemantic.phantasia.api/Phantasia.look|look(){}[0]
+    abstract suspend fun lookUp(kotlin/String, kotlin/Int = ...): kotlin/String // com.xemantic.phantasia.api/Phantasia.lookUp|lookUp(kotlin.String;kotlin.Int){}[0]
+    abstract suspend fun render(kotlin/String = ..., com.xemantic.phantasia.api/Viewpoint? = ..., kotlin.time/Duration = ..., kotlin/Int = ..., kotlin/Int = ...): com.xemantic.phantasia.api/Image // com.xemantic.phantasia.api/Phantasia.render|render(kotlin.String;com.xemantic.phantasia.api.Viewpoint?;kotlin.time.Duration;kotlin.Int;kotlin.Int){}[0]
+    abstract suspend fun renderViews(kotlin.collections/List<com.xemantic.phantasia.api/Viewpoint>, kotlin/String = ..., kotlin.time/Duration = ..., kotlin/Int = ..., kotlin/Int = ...): com.xemantic.phantasia.api/Image // com.xemantic.phantasia.api/Phantasia.renderViews|renderViews(kotlin.collections.List<com.xemantic.phantasia.api.Viewpoint>;kotlin.String;kotlin.time.Duration;kotlin.Int;kotlin.Int){}[0]
+    abstract suspend fun scenes(): kotlin.collections/List<com.xemantic.phantasia.api/SceneInfo> // com.xemantic.phantasia.api/Phantasia.scenes|scenes(){}[0]
+    abstract suspend fun scripts(kotlin/String = ...): kotlin.collections/List<kotlin/String> // com.xemantic.phantasia.api/Phantasia.scripts|scripts(kotlin.String){}[0]
+    abstract suspend fun show(kotlin/String = ..., com.xemantic.phantasia.api/Viewpoint? = ...) // com.xemantic.phantasia.api/Phantasia.show|show(kotlin.String;com.xemantic.phantasia.api.Viewpoint?){}[0]
+}
+
+sealed interface com.xemantic.phantasia.api/Execution { // com.xemantic.phantasia.api/Execution|null[0]
+    final class Failure : com.xemantic.phantasia.api/Execution { // com.xemantic.phantasia.api/Execution.Failure|null[0]
+        constructor <init>(kotlin/String) // com.xemantic.phantasia.api/Execution.Failure.<init>|<init>(kotlin.String){}[0]
+
+        final val message // com.xemantic.phantasia.api/Execution.Failure.message|{}message[0]
+            final fun <get-message>(): kotlin/String // com.xemantic.phantasia.api/Execution.Failure.message.<get-message>|<get-message>(){}[0]
+
+        final fun component1(): kotlin/String // com.xemantic.phantasia.api/Execution.Failure.component1|component1(){}[0]
+        final fun copy(kotlin/String = ...): com.xemantic.phantasia.api/Execution.Failure // com.xemantic.phantasia.api/Execution.Failure.copy|copy(kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.phantasia.api/Execution.Failure.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.xemantic.phantasia.api/Execution.Failure.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.xemantic.phantasia.api/Execution.Failure.toString|toString(){}[0]
+
+        final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<com.xemantic.phantasia.api/Execution.Failure> { // com.xemantic.phantasia.api/Execution.Failure.$serializer|null[0]
+            final val descriptor // com.xemantic.phantasia.api/Execution.Failure.$serializer.descriptor|{}descriptor[0]
+                final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // com.xemantic.phantasia.api/Execution.Failure.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+            final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // com.xemantic.phantasia.api/Execution.Failure.$serializer.childSerializers|childSerializers(){}[0]
+            final fun deserialize(kotlinx.serialization.encoding/Decoder): com.xemantic.phantasia.api/Execution.Failure // com.xemantic.phantasia.api/Execution.Failure.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+            final fun serialize(kotlinx.serialization.encoding/Encoder, com.xemantic.phantasia.api/Execution.Failure) // com.xemantic.phantasia.api/Execution.Failure.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;com.xemantic.phantasia.api.Execution.Failure){}[0]
+        }
+
+        final object Companion { // com.xemantic.phantasia.api/Execution.Failure.Companion|null[0]
+            final fun serializer(): kotlinx.serialization/KSerializer<com.xemantic.phantasia.api/Execution.Failure> // com.xemantic.phantasia.api/Execution.Failure.Companion.serializer|serializer(){}[0]
+        }
+    }
+
+    final class Success : com.xemantic.phantasia.api/Execution { // com.xemantic.phantasia.api/Execution.Success|null[0]
+        constructor <init>(kotlin/String, kotlin/String? = ..., kotlin/String? = ...) // com.xemantic.phantasia.api/Execution.Success.<init>|<init>(kotlin.String;kotlin.String?;kotlin.String?){}[0]
+
+        final val scene // com.xemantic.phantasia.api/Execution.Success.scene|{}scene[0]
+            final fun <get-scene>(): kotlin/String? // com.xemantic.phantasia.api/Execution.Success.scene.<get-scene>|<get-scene>(){}[0]
+        final val value // com.xemantic.phantasia.api/Execution.Success.value|{}value[0]
+            final fun <get-value>(): kotlin/String // com.xemantic.phantasia.api/Execution.Success.value.<get-value>|<get-value>(){}[0]
+        final val warnings // com.xemantic.phantasia.api/Execution.Success.warnings|{}warnings[0]
+            final fun <get-warnings>(): kotlin/String? // com.xemantic.phantasia.api/Execution.Success.warnings.<get-warnings>|<get-warnings>(){}[0]
+
+        final fun component1(): kotlin/String // com.xemantic.phantasia.api/Execution.Success.component1|component1(){}[0]
+        final fun component2(): kotlin/String? // com.xemantic.phantasia.api/Execution.Success.component2|component2(){}[0]
+        final fun component3(): kotlin/String? // com.xemantic.phantasia.api/Execution.Success.component3|component3(){}[0]
+        final fun copy(kotlin/String = ..., kotlin/String? = ..., kotlin/String? = ...): com.xemantic.phantasia.api/Execution.Success // com.xemantic.phantasia.api/Execution.Success.copy|copy(kotlin.String;kotlin.String?;kotlin.String?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.phantasia.api/Execution.Success.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.xemantic.phantasia.api/Execution.Success.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.xemantic.phantasia.api/Execution.Success.toString|toString(){}[0]
+
+        final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<com.xemantic.phantasia.api/Execution.Success> { // com.xemantic.phantasia.api/Execution.Success.$serializer|null[0]
+            final val descriptor // com.xemantic.phantasia.api/Execution.Success.$serializer.descriptor|{}descriptor[0]
+                final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // com.xemantic.phantasia.api/Execution.Success.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+            final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // com.xemantic.phantasia.api/Execution.Success.$serializer.childSerializers|childSerializers(){}[0]
+            final fun deserialize(kotlinx.serialization.encoding/Decoder): com.xemantic.phantasia.api/Execution.Success // com.xemantic.phantasia.api/Execution.Success.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+            final fun serialize(kotlinx.serialization.encoding/Encoder, com.xemantic.phantasia.api/Execution.Success) // com.xemantic.phantasia.api/Execution.Success.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;com.xemantic.phantasia.api.Execution.Success){}[0]
+        }
+
+        final object Companion { // com.xemantic.phantasia.api/Execution.Success.Companion|null[0]
+            final fun serializer(): kotlinx.serialization/KSerializer<com.xemantic.phantasia.api/Execution.Success> // com.xemantic.phantasia.api/Execution.Success.Companion.serializer|serializer(){}[0]
+        }
+    }
+
+    final object Companion : kotlinx.serialization.internal/SerializerFactory { // com.xemantic.phantasia.api/Execution.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<com.xemantic.phantasia.api/Execution> // com.xemantic.phantasia.api/Execution.Companion.serializer|serializer(){}[0]
+        final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // com.xemantic.phantasia.api/Execution.Companion.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+    }
+}
+
+final class com.xemantic.phantasia.api/Annotation { // com.xemantic.phantasia.api/Annotation|null[0]
+    constructor <init>(com.xemantic.phantasia.api/Area, kotlin.collections/List<kotlin/String> = ..., kotlin/String? = ...) // com.xemantic.phantasia.api/Annotation.<init>|<init>(com.xemantic.phantasia.api.Area;kotlin.collections.List<kotlin.String>;kotlin.String?){}[0]
+
+    final val area // com.xemantic.phantasia.api/Annotation.area|{}area[0]
+        final fun <get-area>(): com.xemantic.phantasia.api/Area // com.xemantic.phantasia.api/Annotation.area.<get-area>|<get-area>(){}[0]
+    final val comment // com.xemantic.phantasia.api/Annotation.comment|{}comment[0]
+        final fun <get-comment>(): kotlin/String? // com.xemantic.phantasia.api/Annotation.comment.<get-comment>|<get-comment>(){}[0]
+    final val parts // com.xemantic.phantasia.api/Annotation.parts|{}parts[0]
+        final fun <get-parts>(): kotlin.collections/List<kotlin/String> // com.xemantic.phantasia.api/Annotation.parts.<get-parts>|<get-parts>(){}[0]
+
+    final fun component1(): com.xemantic.phantasia.api/Area // com.xemantic.phantasia.api/Annotation.component1|component1(){}[0]
+    final fun component2(): kotlin.collections/List<kotlin/String> // com.xemantic.phantasia.api/Annotation.component2|component2(){}[0]
+    final fun component3(): kotlin/String? // com.xemantic.phantasia.api/Annotation.component3|component3(){}[0]
+    final fun copy(com.xemantic.phantasia.api/Area = ..., kotlin.collections/List<kotlin/String> = ..., kotlin/String? = ...): com.xemantic.phantasia.api/Annotation // com.xemantic.phantasia.api/Annotation.copy|copy(com.xemantic.phantasia.api.Area;kotlin.collections.List<kotlin.String>;kotlin.String?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.phantasia.api/Annotation.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.xemantic.phantasia.api/Annotation.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.xemantic.phantasia.api/Annotation.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<com.xemantic.phantasia.api/Annotation> { // com.xemantic.phantasia.api/Annotation.$serializer|null[0]
+        final val descriptor // com.xemantic.phantasia.api/Annotation.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // com.xemantic.phantasia.api/Annotation.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // com.xemantic.phantasia.api/Annotation.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): com.xemantic.phantasia.api/Annotation // com.xemantic.phantasia.api/Annotation.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, com.xemantic.phantasia.api/Annotation) // com.xemantic.phantasia.api/Annotation.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;com.xemantic.phantasia.api.Annotation){}[0]
+    }
+
+    final object Companion { // com.xemantic.phantasia.api/Annotation.Companion|null[0]
+        final val $childSerializers // com.xemantic.phantasia.api/Annotation.Companion.$childSerializers|{}$childSerializers[0]
+
+        final fun serializer(): kotlinx.serialization/KSerializer<com.xemantic.phantasia.api/Annotation> // com.xemantic.phantasia.api/Annotation.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class com.xemantic.phantasia.api/Area { // com.xemantic.phantasia.api/Area|null[0]
+    constructor <init>(kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Int) // com.xemantic.phantasia.api/Area.<init>|<init>(kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int){}[0]
+
+    final val height // com.xemantic.phantasia.api/Area.height|{}height[0]
+        final fun <get-height>(): kotlin/Int // com.xemantic.phantasia.api/Area.height.<get-height>|<get-height>(){}[0]
+    final val left // com.xemantic.phantasia.api/Area.left|{}left[0]
+        final fun <get-left>(): kotlin/Int // com.xemantic.phantasia.api/Area.left.<get-left>|<get-left>(){}[0]
+    final val top // com.xemantic.phantasia.api/Area.top|{}top[0]
+        final fun <get-top>(): kotlin/Int // com.xemantic.phantasia.api/Area.top.<get-top>|<get-top>(){}[0]
+    final val width // com.xemantic.phantasia.api/Area.width|{}width[0]
+        final fun <get-width>(): kotlin/Int // com.xemantic.phantasia.api/Area.width.<get-width>|<get-width>(){}[0]
+
+    final fun component1(): kotlin/Int // com.xemantic.phantasia.api/Area.component1|component1(){}[0]
+    final fun component2(): kotlin/Int // com.xemantic.phantasia.api/Area.component2|component2(){}[0]
+    final fun component3(): kotlin/Int // com.xemantic.phantasia.api/Area.component3|component3(){}[0]
+    final fun component4(): kotlin/Int // com.xemantic.phantasia.api/Area.component4|component4(){}[0]
+    final fun copy(kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ...): com.xemantic.phantasia.api/Area // com.xemantic.phantasia.api/Area.copy|copy(kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.phantasia.api/Area.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.xemantic.phantasia.api/Area.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.xemantic.phantasia.api/Area.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<com.xemantic.phantasia.api/Area> { // com.xemantic.phantasia.api/Area.$serializer|null[0]
+        final val descriptor // com.xemantic.phantasia.api/Area.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // com.xemantic.phantasia.api/Area.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // com.xemantic.phantasia.api/Area.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): com.xemantic.phantasia.api/Area // com.xemantic.phantasia.api/Area.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, com.xemantic.phantasia.api/Area) // com.xemantic.phantasia.api/Area.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;com.xemantic.phantasia.api.Area){}[0]
+    }
+
+    final object Companion { // com.xemantic.phantasia.api/Area.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<com.xemantic.phantasia.api/Area> // com.xemantic.phantasia.api/Area.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class com.xemantic.phantasia.api/ExecuteRequest { // com.xemantic.phantasia.api/ExecuteRequest|null[0]
+    constructor <init>(kotlin/String, kotlin/String = ..., kotlin/String? = ...) // com.xemantic.phantasia.api/ExecuteRequest.<init>|<init>(kotlin.String;kotlin.String;kotlin.String?){}[0]
+
+    final val scene // com.xemantic.phantasia.api/ExecuteRequest.scene|{}scene[0]
+        final fun <get-scene>(): kotlin/String // com.xemantic.phantasia.api/ExecuteRequest.scene.<get-scene>|<get-scene>(){}[0]
+    final val script // com.xemantic.phantasia.api/ExecuteRequest.script|{}script[0]
+        final fun <get-script>(): kotlin/String // com.xemantic.phantasia.api/ExecuteRequest.script.<get-script>|<get-script>(){}[0]
+    final val session // com.xemantic.phantasia.api/ExecuteRequest.session|{}session[0]
+        final fun <get-session>(): kotlin/String? // com.xemantic.phantasia.api/ExecuteRequest.session.<get-session>|<get-session>(){}[0]
+
+    final fun component1(): kotlin/String // com.xemantic.phantasia.api/ExecuteRequest.component1|component1(){}[0]
+    final fun component2(): kotlin/String // com.xemantic.phantasia.api/ExecuteRequest.component2|component2(){}[0]
+    final fun component3(): kotlin/String? // com.xemantic.phantasia.api/ExecuteRequest.component3|component3(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String = ..., kotlin/String? = ...): com.xemantic.phantasia.api/ExecuteRequest // com.xemantic.phantasia.api/ExecuteRequest.copy|copy(kotlin.String;kotlin.String;kotlin.String?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.phantasia.api/ExecuteRequest.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.xemantic.phantasia.api/ExecuteRequest.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.xemantic.phantasia.api/ExecuteRequest.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<com.xemantic.phantasia.api/ExecuteRequest> { // com.xemantic.phantasia.api/ExecuteRequest.$serializer|null[0]
+        final val descriptor // com.xemantic.phantasia.api/ExecuteRequest.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // com.xemantic.phantasia.api/ExecuteRequest.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // com.xemantic.phantasia.api/ExecuteRequest.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): com.xemantic.phantasia.api/ExecuteRequest // com.xemantic.phantasia.api/ExecuteRequest.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, com.xemantic.phantasia.api/ExecuteRequest) // com.xemantic.phantasia.api/ExecuteRequest.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;com.xemantic.phantasia.api.ExecuteRequest){}[0]
+    }
+
+    final object Companion { // com.xemantic.phantasia.api/ExecuteRequest.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<com.xemantic.phantasia.api/ExecuteRequest> // com.xemantic.phantasia.api/ExecuteRequest.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class com.xemantic.phantasia.api/ExportRequest { // com.xemantic.phantasia.api/ExportRequest|null[0]
+    constructor <init>(kotlin/String = ..., kotlin/String = ...) // com.xemantic.phantasia.api/ExportRequest.<init>|<init>(kotlin.String;kotlin.String){}[0]
+
+    final val scene // com.xemantic.phantasia.api/ExportRequest.scene|{}scene[0]
+        final fun <get-scene>(): kotlin/String // com.xemantic.phantasia.api/ExportRequest.scene.<get-scene>|<get-scene>(){}[0]
+    final val title // com.xemantic.phantasia.api/ExportRequest.title|{}title[0]
+        final fun <get-title>(): kotlin/String // com.xemantic.phantasia.api/ExportRequest.title.<get-title>|<get-title>(){}[0]
+
+    final fun component1(): kotlin/String // com.xemantic.phantasia.api/ExportRequest.component1|component1(){}[0]
+    final fun component2(): kotlin/String // com.xemantic.phantasia.api/ExportRequest.component2|component2(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String = ...): com.xemantic.phantasia.api/ExportRequest // com.xemantic.phantasia.api/ExportRequest.copy|copy(kotlin.String;kotlin.String){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.phantasia.api/ExportRequest.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.xemantic.phantasia.api/ExportRequest.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.xemantic.phantasia.api/ExportRequest.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<com.xemantic.phantasia.api/ExportRequest> { // com.xemantic.phantasia.api/ExportRequest.$serializer|null[0]
+        final val descriptor // com.xemantic.phantasia.api/ExportRequest.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // com.xemantic.phantasia.api/ExportRequest.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // com.xemantic.phantasia.api/ExportRequest.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): com.xemantic.phantasia.api/ExportRequest // com.xemantic.phantasia.api/ExportRequest.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, com.xemantic.phantasia.api/ExportRequest) // com.xemantic.phantasia.api/ExportRequest.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;com.xemantic.phantasia.api.ExportRequest){}[0]
+    }
+
+    final object Companion { // com.xemantic.phantasia.api/ExportRequest.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<com.xemantic.phantasia.api/ExportRequest> // com.xemantic.phantasia.api/ExportRequest.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class com.xemantic.phantasia.api/Image { // com.xemantic.phantasia.api/Image|null[0]
+    constructor <init>(kotlin/ByteArray, kotlin/Int, kotlin/Int) // com.xemantic.phantasia.api/Image.<init>|<init>(kotlin.ByteArray;kotlin.Int;kotlin.Int){}[0]
+
+    final val bytes // com.xemantic.phantasia.api/Image.bytes|{}bytes[0]
+        final fun <get-bytes>(): kotlin/ByteArray // com.xemantic.phantasia.api/Image.bytes.<get-bytes>|<get-bytes>(){}[0]
+    final val height // com.xemantic.phantasia.api/Image.height|{}height[0]
+        final fun <get-height>(): kotlin/Int // com.xemantic.phantasia.api/Image.height.<get-height>|<get-height>(){}[0]
+    final val width // com.xemantic.phantasia.api/Image.width|{}width[0]
+        final fun <get-width>(): kotlin/Int // com.xemantic.phantasia.api/Image.width.<get-width>|<get-width>(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<com.xemantic.phantasia.api/Image> { // com.xemantic.phantasia.api/Image.$serializer|null[0]
+        final val descriptor // com.xemantic.phantasia.api/Image.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // com.xemantic.phantasia.api/Image.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // com.xemantic.phantasia.api/Image.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): com.xemantic.phantasia.api/Image // com.xemantic.phantasia.api/Image.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, com.xemantic.phantasia.api/Image) // com.xemantic.phantasia.api/Image.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;com.xemantic.phantasia.api.Image){}[0]
+    }
+
+    final object Companion { // com.xemantic.phantasia.api/Image.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<com.xemantic.phantasia.api/Image> // com.xemantic.phantasia.api/Image.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class com.xemantic.phantasia.api/KeepRequest { // com.xemantic.phantasia.api/KeepRequest|null[0]
+    constructor <init>(kotlin/String, kotlin/String = ...) // com.xemantic.phantasia.api/KeepRequest.<init>|<init>(kotlin.String;kotlin.String){}[0]
+
+    final val from // com.xemantic.phantasia.api/KeepRequest.from|{}from[0]
+        final fun <get-from>(): kotlin/String // com.xemantic.phantasia.api/KeepRequest.from.<get-from>|<get-from>(){}[0]
+    final val name // com.xemantic.phantasia.api/KeepRequest.name|{}name[0]
+        final fun <get-name>(): kotlin/String // com.xemantic.phantasia.api/KeepRequest.name.<get-name>|<get-name>(){}[0]
+
+    final fun component1(): kotlin/String // com.xemantic.phantasia.api/KeepRequest.component1|component1(){}[0]
+    final fun component2(): kotlin/String // com.xemantic.phantasia.api/KeepRequest.component2|component2(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String = ...): com.xemantic.phantasia.api/KeepRequest // com.xemantic.phantasia.api/KeepRequest.copy|copy(kotlin.String;kotlin.String){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.phantasia.api/KeepRequest.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.xemantic.phantasia.api/KeepRequest.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.xemantic.phantasia.api/KeepRequest.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<com.xemantic.phantasia.api/KeepRequest> { // com.xemantic.phantasia.api/KeepRequest.$serializer|null[0]
+        final val descriptor // com.xemantic.phantasia.api/KeepRequest.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // com.xemantic.phantasia.api/KeepRequest.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // com.xemantic.phantasia.api/KeepRequest.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): com.xemantic.phantasia.api/KeepRequest // com.xemantic.phantasia.api/KeepRequest.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, com.xemantic.phantasia.api/KeepRequest) // com.xemantic.phantasia.api/KeepRequest.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;com.xemantic.phantasia.api.KeepRequest){}[0]
+    }
+
+    final object Companion { // com.xemantic.phantasia.api/KeepRequest.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<com.xemantic.phantasia.api/KeepRequest> // com.xemantic.phantasia.api/KeepRequest.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class com.xemantic.phantasia.api/Look { // com.xemantic.phantasia.api/Look|null[0]
+    constructor <init>(kotlin/String, com.xemantic.phantasia.api/Viewpoint, kotlin.time/Duration, com.xemantic.phantasia.api/Image, kotlin.collections/List<com.xemantic.phantasia.api/Annotation> = ...) // com.xemantic.phantasia.api/Look.<init>|<init>(kotlin.String;com.xemantic.phantasia.api.Viewpoint;kotlin.time.Duration;com.xemantic.phantasia.api.Image;kotlin.collections.List<com.xemantic.phantasia.api.Annotation>){}[0]
+
+    final val annotations // com.xemantic.phantasia.api/Look.annotations|{}annotations[0]
+        final fun <get-annotations>(): kotlin.collections/List<com.xemantic.phantasia.api/Annotation> // com.xemantic.phantasia.api/Look.annotations.<get-annotations>|<get-annotations>(){}[0]
+    final val image // com.xemantic.phantasia.api/Look.image|{}image[0]
+        final fun <get-image>(): com.xemantic.phantasia.api/Image // com.xemantic.phantasia.api/Look.image.<get-image>|<get-image>(){}[0]
+    final val scene // com.xemantic.phantasia.api/Look.scene|{}scene[0]
+        final fun <get-scene>(): kotlin/String // com.xemantic.phantasia.api/Look.scene.<get-scene>|<get-scene>(){}[0]
+    final val time // com.xemantic.phantasia.api/Look.time|{}time[0]
+        final fun <get-time>(): kotlin.time/Duration // com.xemantic.phantasia.api/Look.time.<get-time>|<get-time>(){}[0]
+    final val viewpoint // com.xemantic.phantasia.api/Look.viewpoint|{}viewpoint[0]
+        final fun <get-viewpoint>(): com.xemantic.phantasia.api/Viewpoint // com.xemantic.phantasia.api/Look.viewpoint.<get-viewpoint>|<get-viewpoint>(){}[0]
+
+    final fun component1(): kotlin/String // com.xemantic.phantasia.api/Look.component1|component1(){}[0]
+    final fun component2(): com.xemantic.phantasia.api/Viewpoint // com.xemantic.phantasia.api/Look.component2|component2(){}[0]
+    final fun component3(): kotlin.time/Duration // com.xemantic.phantasia.api/Look.component3|component3(){}[0]
+    final fun component4(): com.xemantic.phantasia.api/Image // com.xemantic.phantasia.api/Look.component4|component4(){}[0]
+    final fun component5(): kotlin.collections/List<com.xemantic.phantasia.api/Annotation> // com.xemantic.phantasia.api/Look.component5|component5(){}[0]
+    final fun copy(kotlin/String = ..., com.xemantic.phantasia.api/Viewpoint = ..., kotlin.time/Duration = ..., com.xemantic.phantasia.api/Image = ..., kotlin.collections/List<com.xemantic.phantasia.api/Annotation> = ...): com.xemantic.phantasia.api/Look // com.xemantic.phantasia.api/Look.copy|copy(kotlin.String;com.xemantic.phantasia.api.Viewpoint;kotlin.time.Duration;com.xemantic.phantasia.api.Image;kotlin.collections.List<com.xemantic.phantasia.api.Annotation>){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.phantasia.api/Look.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.xemantic.phantasia.api/Look.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.xemantic.phantasia.api/Look.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<com.xemantic.phantasia.api/Look> { // com.xemantic.phantasia.api/Look.$serializer|null[0]
+        final val descriptor // com.xemantic.phantasia.api/Look.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // com.xemantic.phantasia.api/Look.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // com.xemantic.phantasia.api/Look.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): com.xemantic.phantasia.api/Look // com.xemantic.phantasia.api/Look.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, com.xemantic.phantasia.api/Look) // com.xemantic.phantasia.api/Look.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;com.xemantic.phantasia.api.Look){}[0]
+    }
+
+    final object Companion { // com.xemantic.phantasia.api/Look.Companion|null[0]
+        final val $childSerializers // com.xemantic.phantasia.api/Look.Companion.$childSerializers|{}$childSerializers[0]
+
+        final fun serializer(): kotlinx.serialization/KSerializer<com.xemantic.phantasia.api/Look> // com.xemantic.phantasia.api/Look.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class com.xemantic.phantasia.api/LookUpRequest { // com.xemantic.phantasia.api/LookUpRequest|null[0]
+    constructor <init>(kotlin/String, kotlin/Int = ...) // com.xemantic.phantasia.api/LookUpRequest.<init>|<init>(kotlin.String;kotlin.Int){}[0]
+
+    final val page // com.xemantic.phantasia.api/LookUpRequest.page|{}page[0]
+        final fun <get-page>(): kotlin/Int // com.xemantic.phantasia.api/LookUpRequest.page.<get-page>|<get-page>(){}[0]
+    final val query // com.xemantic.phantasia.api/LookUpRequest.query|{}query[0]
+        final fun <get-query>(): kotlin/String // com.xemantic.phantasia.api/LookUpRequest.query.<get-query>|<get-query>(){}[0]
+
+    final fun component1(): kotlin/String // com.xemantic.phantasia.api/LookUpRequest.component1|component1(){}[0]
+    final fun component2(): kotlin/Int // com.xemantic.phantasia.api/LookUpRequest.component2|component2(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/Int = ...): com.xemantic.phantasia.api/LookUpRequest // com.xemantic.phantasia.api/LookUpRequest.copy|copy(kotlin.String;kotlin.Int){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.phantasia.api/LookUpRequest.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.xemantic.phantasia.api/LookUpRequest.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.xemantic.phantasia.api/LookUpRequest.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<com.xemantic.phantasia.api/LookUpRequest> { // com.xemantic.phantasia.api/LookUpRequest.$serializer|null[0]
+        final val descriptor // com.xemantic.phantasia.api/LookUpRequest.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // com.xemantic.phantasia.api/LookUpRequest.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // com.xemantic.phantasia.api/LookUpRequest.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): com.xemantic.phantasia.api/LookUpRequest // com.xemantic.phantasia.api/LookUpRequest.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, com.xemantic.phantasia.api/LookUpRequest) // com.xemantic.phantasia.api/LookUpRequest.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;com.xemantic.phantasia.api.LookUpRequest){}[0]
+    }
+
+    final object Companion { // com.xemantic.phantasia.api/LookUpRequest.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<com.xemantic.phantasia.api/LookUpRequest> // com.xemantic.phantasia.api/LookUpRequest.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class com.xemantic.phantasia.api/Point { // com.xemantic.phantasia.api/Point|null[0]
+    constructor <init>(kotlin/Double, kotlin/Double, kotlin/Double) // com.xemantic.phantasia.api/Point.<init>|<init>(kotlin.Double;kotlin.Double;kotlin.Double){}[0]
+
+    final val x // com.xemantic.phantasia.api/Point.x|{}x[0]
+        final fun <get-x>(): kotlin/Double // com.xemantic.phantasia.api/Point.x.<get-x>|<get-x>(){}[0]
+    final val y // com.xemantic.phantasia.api/Point.y|{}y[0]
+        final fun <get-y>(): kotlin/Double // com.xemantic.phantasia.api/Point.y.<get-y>|<get-y>(){}[0]
+    final val z // com.xemantic.phantasia.api/Point.z|{}z[0]
+        final fun <get-z>(): kotlin/Double // com.xemantic.phantasia.api/Point.z.<get-z>|<get-z>(){}[0]
+
+    final fun component1(): kotlin/Double // com.xemantic.phantasia.api/Point.component1|component1(){}[0]
+    final fun component2(): kotlin/Double // com.xemantic.phantasia.api/Point.component2|component2(){}[0]
+    final fun component3(): kotlin/Double // com.xemantic.phantasia.api/Point.component3|component3(){}[0]
+    final fun copy(kotlin/Double = ..., kotlin/Double = ..., kotlin/Double = ...): com.xemantic.phantasia.api/Point // com.xemantic.phantasia.api/Point.copy|copy(kotlin.Double;kotlin.Double;kotlin.Double){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.phantasia.api/Point.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.xemantic.phantasia.api/Point.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.xemantic.phantasia.api/Point.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<com.xemantic.phantasia.api/Point> { // com.xemantic.phantasia.api/Point.$serializer|null[0]
+        final val descriptor // com.xemantic.phantasia.api/Point.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // com.xemantic.phantasia.api/Point.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // com.xemantic.phantasia.api/Point.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): com.xemantic.phantasia.api/Point // com.xemantic.phantasia.api/Point.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, com.xemantic.phantasia.api/Point) // com.xemantic.phantasia.api/Point.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;com.xemantic.phantasia.api.Point){}[0]
+    }
+
+    final object Companion { // com.xemantic.phantasia.api/Point.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<com.xemantic.phantasia.api/Point> // com.xemantic.phantasia.api/Point.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class com.xemantic.phantasia.api/RenderRequest { // com.xemantic.phantasia.api/RenderRequest|null[0]
+    constructor <init>(kotlin/String = ..., com.xemantic.phantasia.api/Viewpoint? = ..., kotlin.time/Duration = ..., kotlin/Int = ..., kotlin/Int = ...) // com.xemantic.phantasia.api/RenderRequest.<init>|<init>(kotlin.String;com.xemantic.phantasia.api.Viewpoint?;kotlin.time.Duration;kotlin.Int;kotlin.Int){}[0]
+
+    final val height // com.xemantic.phantasia.api/RenderRequest.height|{}height[0]
+        final fun <get-height>(): kotlin/Int // com.xemantic.phantasia.api/RenderRequest.height.<get-height>|<get-height>(){}[0]
+    final val scene // com.xemantic.phantasia.api/RenderRequest.scene|{}scene[0]
+        final fun <get-scene>(): kotlin/String // com.xemantic.phantasia.api/RenderRequest.scene.<get-scene>|<get-scene>(){}[0]
+    final val time // com.xemantic.phantasia.api/RenderRequest.time|{}time[0]
+        final fun <get-time>(): kotlin.time/Duration // com.xemantic.phantasia.api/RenderRequest.time.<get-time>|<get-time>(){}[0]
+    final val viewpoint // com.xemantic.phantasia.api/RenderRequest.viewpoint|{}viewpoint[0]
+        final fun <get-viewpoint>(): com.xemantic.phantasia.api/Viewpoint? // com.xemantic.phantasia.api/RenderRequest.viewpoint.<get-viewpoint>|<get-viewpoint>(){}[0]
+    final val width // com.xemantic.phantasia.api/RenderRequest.width|{}width[0]
+        final fun <get-width>(): kotlin/Int // com.xemantic.phantasia.api/RenderRequest.width.<get-width>|<get-width>(){}[0]
+
+    final fun component1(): kotlin/String // com.xemantic.phantasia.api/RenderRequest.component1|component1(){}[0]
+    final fun component2(): com.xemantic.phantasia.api/Viewpoint? // com.xemantic.phantasia.api/RenderRequest.component2|component2(){}[0]
+    final fun component3(): kotlin.time/Duration // com.xemantic.phantasia.api/RenderRequest.component3|component3(){}[0]
+    final fun component4(): kotlin/Int // com.xemantic.phantasia.api/RenderRequest.component4|component4(){}[0]
+    final fun component5(): kotlin/Int // com.xemantic.phantasia.api/RenderRequest.component5|component5(){}[0]
+    final fun copy(kotlin/String = ..., com.xemantic.phantasia.api/Viewpoint? = ..., kotlin.time/Duration = ..., kotlin/Int = ..., kotlin/Int = ...): com.xemantic.phantasia.api/RenderRequest // com.xemantic.phantasia.api/RenderRequest.copy|copy(kotlin.String;com.xemantic.phantasia.api.Viewpoint?;kotlin.time.Duration;kotlin.Int;kotlin.Int){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.phantasia.api/RenderRequest.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.xemantic.phantasia.api/RenderRequest.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.xemantic.phantasia.api/RenderRequest.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<com.xemantic.phantasia.api/RenderRequest> { // com.xemantic.phantasia.api/RenderRequest.$serializer|null[0]
+        final val descriptor // com.xemantic.phantasia.api/RenderRequest.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // com.xemantic.phantasia.api/RenderRequest.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // com.xemantic.phantasia.api/RenderRequest.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): com.xemantic.phantasia.api/RenderRequest // com.xemantic.phantasia.api/RenderRequest.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, com.xemantic.phantasia.api/RenderRequest) // com.xemantic.phantasia.api/RenderRequest.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;com.xemantic.phantasia.api.RenderRequest){}[0]
+    }
+
+    final object Companion { // com.xemantic.phantasia.api/RenderRequest.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<com.xemantic.phantasia.api/RenderRequest> // com.xemantic.phantasia.api/RenderRequest.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class com.xemantic.phantasia.api/RenderViewsRequest { // com.xemantic.phantasia.api/RenderViewsRequest|null[0]
+    constructor <init>(kotlin.collections/List<com.xemantic.phantasia.api/Viewpoint>, kotlin/String = ..., kotlin.time/Duration = ..., kotlin/Int = ..., kotlin/Int = ...) // com.xemantic.phantasia.api/RenderViewsRequest.<init>|<init>(kotlin.collections.List<com.xemantic.phantasia.api.Viewpoint>;kotlin.String;kotlin.time.Duration;kotlin.Int;kotlin.Int){}[0]
+
+    final val height // com.xemantic.phantasia.api/RenderViewsRequest.height|{}height[0]
+        final fun <get-height>(): kotlin/Int // com.xemantic.phantasia.api/RenderViewsRequest.height.<get-height>|<get-height>(){}[0]
+    final val scene // com.xemantic.phantasia.api/RenderViewsRequest.scene|{}scene[0]
+        final fun <get-scene>(): kotlin/String // com.xemantic.phantasia.api/RenderViewsRequest.scene.<get-scene>|<get-scene>(){}[0]
+    final val time // com.xemantic.phantasia.api/RenderViewsRequest.time|{}time[0]
+        final fun <get-time>(): kotlin.time/Duration // com.xemantic.phantasia.api/RenderViewsRequest.time.<get-time>|<get-time>(){}[0]
+    final val viewpoints // com.xemantic.phantasia.api/RenderViewsRequest.viewpoints|{}viewpoints[0]
+        final fun <get-viewpoints>(): kotlin.collections/List<com.xemantic.phantasia.api/Viewpoint> // com.xemantic.phantasia.api/RenderViewsRequest.viewpoints.<get-viewpoints>|<get-viewpoints>(){}[0]
+    final val width // com.xemantic.phantasia.api/RenderViewsRequest.width|{}width[0]
+        final fun <get-width>(): kotlin/Int // com.xemantic.phantasia.api/RenderViewsRequest.width.<get-width>|<get-width>(){}[0]
+
+    final fun component1(): kotlin.collections/List<com.xemantic.phantasia.api/Viewpoint> // com.xemantic.phantasia.api/RenderViewsRequest.component1|component1(){}[0]
+    final fun component2(): kotlin/String // com.xemantic.phantasia.api/RenderViewsRequest.component2|component2(){}[0]
+    final fun component3(): kotlin.time/Duration // com.xemantic.phantasia.api/RenderViewsRequest.component3|component3(){}[0]
+    final fun component4(): kotlin/Int // com.xemantic.phantasia.api/RenderViewsRequest.component4|component4(){}[0]
+    final fun component5(): kotlin/Int // com.xemantic.phantasia.api/RenderViewsRequest.component5|component5(){}[0]
+    final fun copy(kotlin.collections/List<com.xemantic.phantasia.api/Viewpoint> = ..., kotlin/String = ..., kotlin.time/Duration = ..., kotlin/Int = ..., kotlin/Int = ...): com.xemantic.phantasia.api/RenderViewsRequest // com.xemantic.phantasia.api/RenderViewsRequest.copy|copy(kotlin.collections.List<com.xemantic.phantasia.api.Viewpoint>;kotlin.String;kotlin.time.Duration;kotlin.Int;kotlin.Int){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.phantasia.api/RenderViewsRequest.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.xemantic.phantasia.api/RenderViewsRequest.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.xemantic.phantasia.api/RenderViewsRequest.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<com.xemantic.phantasia.api/RenderViewsRequest> { // com.xemantic.phantasia.api/RenderViewsRequest.$serializer|null[0]
+        final val descriptor // com.xemantic.phantasia.api/RenderViewsRequest.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // com.xemantic.phantasia.api/RenderViewsRequest.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // com.xemantic.phantasia.api/RenderViewsRequest.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): com.xemantic.phantasia.api/RenderViewsRequest // com.xemantic.phantasia.api/RenderViewsRequest.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, com.xemantic.phantasia.api/RenderViewsRequest) // com.xemantic.phantasia.api/RenderViewsRequest.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;com.xemantic.phantasia.api.RenderViewsRequest){}[0]
+    }
+
+    final object Companion { // com.xemantic.phantasia.api/RenderViewsRequest.Companion|null[0]
+        final val $childSerializers // com.xemantic.phantasia.api/RenderViewsRequest.Companion.$childSerializers|{}$childSerializers[0]
+
+        final fun serializer(): kotlinx.serialization/KSerializer<com.xemantic.phantasia.api/RenderViewsRequest> // com.xemantic.phantasia.api/RenderViewsRequest.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class com.xemantic.phantasia.api/SceneInfo { // com.xemantic.phantasia.api/SceneInfo|null[0]
+    constructor <init>(kotlin/String, kotlin.time/Instant, kotlin/Boolean) // com.xemantic.phantasia.api/SceneInfo.<init>|<init>(kotlin.String;kotlin.time.Instant;kotlin.Boolean){}[0]
+
+    final val name // com.xemantic.phantasia.api/SceneInfo.name|{}name[0]
+        final fun <get-name>(): kotlin/String // com.xemantic.phantasia.api/SceneInfo.name.<get-name>|<get-name>(){}[0]
+    final val shown // com.xemantic.phantasia.api/SceneInfo.shown|{}shown[0]
+        final fun <get-shown>(): kotlin/Boolean // com.xemantic.phantasia.api/SceneInfo.shown.<get-shown>|<get-shown>(){}[0]
+    final val updated // com.xemantic.phantasia.api/SceneInfo.updated|{}updated[0]
+        final fun <get-updated>(): kotlin.time/Instant // com.xemantic.phantasia.api/SceneInfo.updated.<get-updated>|<get-updated>(){}[0]
+
+    final fun component1(): kotlin/String // com.xemantic.phantasia.api/SceneInfo.component1|component1(){}[0]
+    final fun component2(): kotlin.time/Instant // com.xemantic.phantasia.api/SceneInfo.component2|component2(){}[0]
+    final fun component3(): kotlin/Boolean // com.xemantic.phantasia.api/SceneInfo.component3|component3(){}[0]
+    final fun copy(kotlin/String = ..., kotlin.time/Instant = ..., kotlin/Boolean = ...): com.xemantic.phantasia.api/SceneInfo // com.xemantic.phantasia.api/SceneInfo.copy|copy(kotlin.String;kotlin.time.Instant;kotlin.Boolean){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.phantasia.api/SceneInfo.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.xemantic.phantasia.api/SceneInfo.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.xemantic.phantasia.api/SceneInfo.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<com.xemantic.phantasia.api/SceneInfo> { // com.xemantic.phantasia.api/SceneInfo.$serializer|null[0]
+        final val descriptor // com.xemantic.phantasia.api/SceneInfo.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // com.xemantic.phantasia.api/SceneInfo.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // com.xemantic.phantasia.api/SceneInfo.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): com.xemantic.phantasia.api/SceneInfo // com.xemantic.phantasia.api/SceneInfo.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, com.xemantic.phantasia.api/SceneInfo) // com.xemantic.phantasia.api/SceneInfo.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;com.xemantic.phantasia.api.SceneInfo){}[0]
+    }
+
+    final object Companion { // com.xemantic.phantasia.api/SceneInfo.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<com.xemantic.phantasia.api/SceneInfo> // com.xemantic.phantasia.api/SceneInfo.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class com.xemantic.phantasia.api/SceneRequest { // com.xemantic.phantasia.api/SceneRequest|null[0]
+    constructor <init>(kotlin/String = ...) // com.xemantic.phantasia.api/SceneRequest.<init>|<init>(kotlin.String){}[0]
+
+    final val scene // com.xemantic.phantasia.api/SceneRequest.scene|{}scene[0]
+        final fun <get-scene>(): kotlin/String // com.xemantic.phantasia.api/SceneRequest.scene.<get-scene>|<get-scene>(){}[0]
+
+    final fun component1(): kotlin/String // com.xemantic.phantasia.api/SceneRequest.component1|component1(){}[0]
+    final fun copy(kotlin/String = ...): com.xemantic.phantasia.api/SceneRequest // com.xemantic.phantasia.api/SceneRequest.copy|copy(kotlin.String){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.phantasia.api/SceneRequest.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.xemantic.phantasia.api/SceneRequest.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.xemantic.phantasia.api/SceneRequest.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<com.xemantic.phantasia.api/SceneRequest> { // com.xemantic.phantasia.api/SceneRequest.$serializer|null[0]
+        final val descriptor // com.xemantic.phantasia.api/SceneRequest.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // com.xemantic.phantasia.api/SceneRequest.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // com.xemantic.phantasia.api/SceneRequest.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): com.xemantic.phantasia.api/SceneRequest // com.xemantic.phantasia.api/SceneRequest.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, com.xemantic.phantasia.api/SceneRequest) // com.xemantic.phantasia.api/SceneRequest.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;com.xemantic.phantasia.api.SceneRequest){}[0]
+    }
+
+    final object Companion { // com.xemantic.phantasia.api/SceneRequest.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<com.xemantic.phantasia.api/SceneRequest> // com.xemantic.phantasia.api/SceneRequest.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class com.xemantic.phantasia.api/ShowRequest { // com.xemantic.phantasia.api/ShowRequest|null[0]
+    constructor <init>(kotlin/String = ..., com.xemantic.phantasia.api/Viewpoint? = ...) // com.xemantic.phantasia.api/ShowRequest.<init>|<init>(kotlin.String;com.xemantic.phantasia.api.Viewpoint?){}[0]
+
+    final val scene // com.xemantic.phantasia.api/ShowRequest.scene|{}scene[0]
+        final fun <get-scene>(): kotlin/String // com.xemantic.phantasia.api/ShowRequest.scene.<get-scene>|<get-scene>(){}[0]
+    final val viewpoint // com.xemantic.phantasia.api/ShowRequest.viewpoint|{}viewpoint[0]
+        final fun <get-viewpoint>(): com.xemantic.phantasia.api/Viewpoint? // com.xemantic.phantasia.api/ShowRequest.viewpoint.<get-viewpoint>|<get-viewpoint>(){}[0]
+
+    final fun component1(): kotlin/String // com.xemantic.phantasia.api/ShowRequest.component1|component1(){}[0]
+    final fun component2(): com.xemantic.phantasia.api/Viewpoint? // com.xemantic.phantasia.api/ShowRequest.component2|component2(){}[0]
+    final fun copy(kotlin/String = ..., com.xemantic.phantasia.api/Viewpoint? = ...): com.xemantic.phantasia.api/ShowRequest // com.xemantic.phantasia.api/ShowRequest.copy|copy(kotlin.String;com.xemantic.phantasia.api.Viewpoint?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.phantasia.api/ShowRequest.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.xemantic.phantasia.api/ShowRequest.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.xemantic.phantasia.api/ShowRequest.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<com.xemantic.phantasia.api/ShowRequest> { // com.xemantic.phantasia.api/ShowRequest.$serializer|null[0]
+        final val descriptor // com.xemantic.phantasia.api/ShowRequest.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // com.xemantic.phantasia.api/ShowRequest.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // com.xemantic.phantasia.api/ShowRequest.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): com.xemantic.phantasia.api/ShowRequest // com.xemantic.phantasia.api/ShowRequest.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, com.xemantic.phantasia.api/ShowRequest) // com.xemantic.phantasia.api/ShowRequest.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;com.xemantic.phantasia.api.ShowRequest){}[0]
+    }
+
+    final object Companion { // com.xemantic.phantasia.api/ShowRequest.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<com.xemantic.phantasia.api/ShowRequest> // com.xemantic.phantasia.api/ShowRequest.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class com.xemantic.phantasia.api/Viewpoint { // com.xemantic.phantasia.api/Viewpoint|null[0]
+    constructor <init>(com.xemantic.phantasia.api/Point, com.xemantic.phantasia.api/Point = ..., kotlin/Double = ...) // com.xemantic.phantasia.api/Viewpoint.<init>|<init>(com.xemantic.phantasia.api.Point;com.xemantic.phantasia.api.Point;kotlin.Double){}[0]
+
+    final val eye // com.xemantic.phantasia.api/Viewpoint.eye|{}eye[0]
+        final fun <get-eye>(): com.xemantic.phantasia.api/Point // com.xemantic.phantasia.api/Viewpoint.eye.<get-eye>|<get-eye>(){}[0]
+    final val fieldOfView // com.xemantic.phantasia.api/Viewpoint.fieldOfView|{}fieldOfView[0]
+        final fun <get-fieldOfView>(): kotlin/Double // com.xemantic.phantasia.api/Viewpoint.fieldOfView.<get-fieldOfView>|<get-fieldOfView>(){}[0]
+    final val target // com.xemantic.phantasia.api/Viewpoint.target|{}target[0]
+        final fun <get-target>(): com.xemantic.phantasia.api/Point // com.xemantic.phantasia.api/Viewpoint.target.<get-target>|<get-target>(){}[0]
+
+    final fun component1(): com.xemantic.phantasia.api/Point // com.xemantic.phantasia.api/Viewpoint.component1|component1(){}[0]
+    final fun component2(): com.xemantic.phantasia.api/Point // com.xemantic.phantasia.api/Viewpoint.component2|component2(){}[0]
+    final fun component3(): kotlin/Double // com.xemantic.phantasia.api/Viewpoint.component3|component3(){}[0]
+    final fun copy(com.xemantic.phantasia.api/Point = ..., com.xemantic.phantasia.api/Point = ..., kotlin/Double = ...): com.xemantic.phantasia.api/Viewpoint // com.xemantic.phantasia.api/Viewpoint.copy|copy(com.xemantic.phantasia.api.Point;com.xemantic.phantasia.api.Point;kotlin.Double){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.phantasia.api/Viewpoint.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.xemantic.phantasia.api/Viewpoint.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.xemantic.phantasia.api/Viewpoint.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<com.xemantic.phantasia.api/Viewpoint> { // com.xemantic.phantasia.api/Viewpoint.$serializer|null[0]
+        final val descriptor // com.xemantic.phantasia.api/Viewpoint.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // com.xemantic.phantasia.api/Viewpoint.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // com.xemantic.phantasia.api/Viewpoint.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): com.xemantic.phantasia.api/Viewpoint // com.xemantic.phantasia.api/Viewpoint.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, com.xemantic.phantasia.api/Viewpoint) // com.xemantic.phantasia.api/Viewpoint.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;com.xemantic.phantasia.api.Viewpoint){}[0]
+    }
+
+    final object Companion { // com.xemantic.phantasia.api/Viewpoint.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<com.xemantic.phantasia.api/Viewpoint> // com.xemantic.phantasia.api/Viewpoint.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final fun (kotlin.collections/List<kotlin/String>).com.xemantic.phantasia.api/asOneScript(): kotlin/String // com.xemantic.phantasia.api/asOneScript|asOneScript@kotlin.collections.List<kotlin.String>(){}[0]

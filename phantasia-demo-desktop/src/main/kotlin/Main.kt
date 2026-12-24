@@ -17,9 +17,11 @@
 package com.xemantic.phantasia.demo
 
 import com.xemantic.phantasia.Color
+import com.xemantic.phantasia.Material
 import com.xemantic.phantasia.Scene
 import com.xemantic.phantasia.filament.FilamentRenderer
 import com.xemantic.phantasia.scene
+import com.xemantic.phantasia.sphere
 import io.github.erkko68.filament.Engine
 import io.github.erkko68.filament.NativeSurface
 import java.awt.Canvas
@@ -33,7 +35,10 @@ import kotlin.math.roundToInt
 
 fun main() {
     val scene = scene {
-        background = Color(0.2f, 0.4f, 0.8f)
+        background = Color(0x1E2430)
+        part("ball", sphere(radius = 1.0)) {
+            material = Material(Color(0xE0263C), roughness = 0.2)
+        }
     }
     // the thread the engine is created on is the one it is to be used from
     EventQueue.invokeLater { openWindow(scene) }

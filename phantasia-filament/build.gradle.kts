@@ -14,8 +14,9 @@
  * limitations under the License.
  */
 
-@file:OptIn(ExperimentalAbiValidation::class)
+@file:OptIn(ExperimentalWasmDsl::class, ExperimentalAbiValidation::class)
 
+import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
 
 plugins {
@@ -35,6 +36,12 @@ kotlin {
     // There is no macosArm64 target yet: filament-kmp publishes none
     jvm()
 
+    // with WebGL. There is no js target: an Int is a Double there, so a parameter of a shader would be of another type
+    wasmJs {
+        browser()
+        binaries.library()
+    }
+
     sourceSets {
 
         commonMain {
@@ -42,6 +49,11 @@ kotlin {
                 api(project(":phantasia-core"))
                 // the engine and the surface are given to the renderer by the application
                 api(libs.filament)
+                implementation(libs.filament.filamat)
+                implementation(libs.filament.gltfio)
+                // blurs what is reflected by rough materials
+                implementation(libs.filament.utils)
+                implementation(libs.kotlinx.serialization.json)
             }
         }
 
@@ -49,6 +61,13 @@ kotlin {
             dependencies {
                 implementation(libs.kotlin.test)
                 implementation(libs.xemantic.kotlin.test)
+            }
+        }
+
+        jvmTest {
+            dependencies {
+                // the scripts use them in their shaders
+                implementation(libs.orx.shader.phrases)
             }
         }
 

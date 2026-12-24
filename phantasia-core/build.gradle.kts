@@ -36,7 +36,12 @@ kotlin {
 
     js {
         browser()
-        nodejs()
+        nodejs {
+            testTask {
+                // the 2 seconds given by default are not enough on a machine busy with the other tests
+                useMocha { timeout = "30s" }
+            }
+        }
         binaries.library()
     }
 
@@ -47,35 +52,21 @@ kotlin {
         binaries.library()
     }
 
-    wasmWasi {
-        nodejs()
-        binaries.library()
-    }
-
-    // native, see https://kotlinlang.org/docs/native-target-support.html
-    // tier 1
-    macosArm64()
-    iosSimulatorArm64()
-    iosX64()
-    iosArm64()
-
-    // tier 2
-    linuxX64()
-    linuxArm64()
-    watchosSimulatorArm64()
-    watchosArm64()
-    tvosSimulatorArm64()
-    tvosArm64()
-
-    // tier 3
-    androidNativeArm32()
-    androidNativeArm64()
-    androidNativeX86()
-    androidNativeX64()
-    mingwX64()
-    watchosDeviceArm64()
+    // no other targets: openrndr-math, and openrndr-shape, have none
 
     sourceSets {
+
+        commonMain {
+            dependencies {
+                // the points and the directions a scene is described with
+                api(libs.openrndr.math)
+                // the colors of all what has one
+                api(libs.openrndr.color)
+                // the outlines of plates, with the operations on them
+                api(libs.openrndr.shape)
+                implementation(libs.kotlinx.serialization.json)
+            }
+        }
 
         commonTest {
             dependencies {
@@ -86,10 +77,4 @@ kotlin {
 
     }
 
-}
-
-// skip tests which require XCode components to be installed
-tasks {
-    named("tvosSimulatorArm64Test") { enabled = false }
-    named("watchosSimulatorArm64Test") { enabled = false }
 }

@@ -1,0 +1,577 @@
+public final class com/xemantic/phantasia/api/Annotation {
+	public static final field Companion Lcom/xemantic/phantasia/api/Annotation$Companion;
+	public fun <init> (Lcom/xemantic/phantasia/api/Area;Ljava/util/List;Ljava/lang/String;)V
+	public synthetic fun <init> (Lcom/xemantic/phantasia/api/Area;Ljava/util/List;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcom/xemantic/phantasia/api/Area;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Lcom/xemantic/phantasia/api/Area;Ljava/util/List;Ljava/lang/String;)Lcom/xemantic/phantasia/api/Annotation;
+	public static synthetic fun copy$default (Lcom/xemantic/phantasia/api/Annotation;Lcom/xemantic/phantasia/api/Area;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Lcom/xemantic/phantasia/api/Annotation;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getArea ()Lcom/xemantic/phantasia/api/Area;
+	public final fun getComment ()Ljava/lang/String;
+	public final fun getParts ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/xemantic/phantasia/api/Annotation$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/xemantic/phantasia/api/Annotation$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/xemantic/phantasia/api/Annotation;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/xemantic/phantasia/api/Annotation;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/xemantic/phantasia/api/Annotation$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/xemantic/phantasia/api/Area {
+	public static final field Companion Lcom/xemantic/phantasia/api/Area$Companion;
+	public fun <init> (IIII)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun component3 ()I
+	public final fun component4 ()I
+	public final fun copy (IIII)Lcom/xemantic/phantasia/api/Area;
+	public static synthetic fun copy$default (Lcom/xemantic/phantasia/api/Area;IIIIILjava/lang/Object;)Lcom/xemantic/phantasia/api/Area;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHeight ()I
+	public final fun getLeft ()I
+	public final fun getTop ()I
+	public final fun getWidth ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/xemantic/phantasia/api/Area$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/xemantic/phantasia/api/Area$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/xemantic/phantasia/api/Area;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/xemantic/phantasia/api/Area;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/xemantic/phantasia/api/Area$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/xemantic/phantasia/api/ExecuteRequest {
+	public static final field Companion Lcom/xemantic/phantasia/api/ExecuteRequest$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/xemantic/phantasia/api/ExecuteRequest;
+	public static synthetic fun copy$default (Lcom/xemantic/phantasia/api/ExecuteRequest;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/xemantic/phantasia/api/ExecuteRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getScene ()Ljava/lang/String;
+	public final fun getScript ()Ljava/lang/String;
+	public final fun getSession ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/xemantic/phantasia/api/ExecuteRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/xemantic/phantasia/api/ExecuteRequest$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/xemantic/phantasia/api/ExecuteRequest;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/xemantic/phantasia/api/ExecuteRequest;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/xemantic/phantasia/api/ExecuteRequest$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract interface class com/xemantic/phantasia/api/Execution {
+	public static final field Companion Lcom/xemantic/phantasia/api/Execution$Companion;
+}
+
+public final class com/xemantic/phantasia/api/Execution$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/xemantic/phantasia/api/Execution$Failure : com/xemantic/phantasia/api/Execution {
+	public static final field Companion Lcom/xemantic/phantasia/api/Execution$Failure$Companion;
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/xemantic/phantasia/api/Execution$Failure;
+	public static synthetic fun copy$default (Lcom/xemantic/phantasia/api/Execution$Failure;Ljava/lang/String;ILjava/lang/Object;)Lcom/xemantic/phantasia/api/Execution$Failure;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/xemantic/phantasia/api/Execution$Failure$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/xemantic/phantasia/api/Execution$Failure$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/xemantic/phantasia/api/Execution$Failure;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/xemantic/phantasia/api/Execution$Failure;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/xemantic/phantasia/api/Execution$Failure$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/xemantic/phantasia/api/Execution$Success : com/xemantic/phantasia/api/Execution {
+	public static final field Companion Lcom/xemantic/phantasia/api/Execution$Success$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/xemantic/phantasia/api/Execution$Success;
+	public static synthetic fun copy$default (Lcom/xemantic/phantasia/api/Execution$Success;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/xemantic/phantasia/api/Execution$Success;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getScene ()Ljava/lang/String;
+	public final fun getValue ()Ljava/lang/String;
+	public final fun getWarnings ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/xemantic/phantasia/api/Execution$Success$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/xemantic/phantasia/api/Execution$Success$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/xemantic/phantasia/api/Execution$Success;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/xemantic/phantasia/api/Execution$Success;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/xemantic/phantasia/api/Execution$Success$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/xemantic/phantasia/api/ExportRequest {
+	public static final field Companion Lcom/xemantic/phantasia/api/ExportRequest$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lcom/xemantic/phantasia/api/ExportRequest;
+	public static synthetic fun copy$default (Lcom/xemantic/phantasia/api/ExportRequest;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/xemantic/phantasia/api/ExportRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getScene ()Ljava/lang/String;
+	public final fun getTitle ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/xemantic/phantasia/api/ExportRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/xemantic/phantasia/api/ExportRequest$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/xemantic/phantasia/api/ExportRequest;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/xemantic/phantasia/api/ExportRequest;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/xemantic/phantasia/api/ExportRequest$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/xemantic/phantasia/api/Image {
+	public static final field Companion Lcom/xemantic/phantasia/api/Image$Companion;
+	public fun <init> ([BII)V
+	public final fun getBytes ()[B
+	public final fun getHeight ()I
+	public final fun getWidth ()I
+}
+
+public final synthetic class com/xemantic/phantasia/api/Image$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/xemantic/phantasia/api/Image$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/xemantic/phantasia/api/Image;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/xemantic/phantasia/api/Image;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/xemantic/phantasia/api/Image$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/xemantic/phantasia/api/KeepRequest {
+	public static final field Companion Lcom/xemantic/phantasia/api/KeepRequest$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lcom/xemantic/phantasia/api/KeepRequest;
+	public static synthetic fun copy$default (Lcom/xemantic/phantasia/api/KeepRequest;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/xemantic/phantasia/api/KeepRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFrom ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/xemantic/phantasia/api/KeepRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/xemantic/phantasia/api/KeepRequest$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/xemantic/phantasia/api/KeepRequest;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/xemantic/phantasia/api/KeepRequest;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/xemantic/phantasia/api/KeepRequest$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/xemantic/phantasia/api/Look {
+	public static final field Companion Lcom/xemantic/phantasia/api/Look$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Lcom/xemantic/phantasia/api/Viewpoint;JLcom/xemantic/phantasia/api/Image;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Lcom/xemantic/phantasia/api/Viewpoint;JLcom/xemantic/phantasia/api/Image;Ljava/util/List;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lcom/xemantic/phantasia/api/Viewpoint;
+	public final fun component3-UwyO8pc ()J
+	public final fun component4 ()Lcom/xemantic/phantasia/api/Image;
+	public final fun component5 ()Ljava/util/List;
+	public final fun copy-1Y68eR8 (Ljava/lang/String;Lcom/xemantic/phantasia/api/Viewpoint;JLcom/xemantic/phantasia/api/Image;Ljava/util/List;)Lcom/xemantic/phantasia/api/Look;
+	public static synthetic fun copy-1Y68eR8$default (Lcom/xemantic/phantasia/api/Look;Ljava/lang/String;Lcom/xemantic/phantasia/api/Viewpoint;JLcom/xemantic/phantasia/api/Image;Ljava/util/List;ILjava/lang/Object;)Lcom/xemantic/phantasia/api/Look;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAnnotations ()Ljava/util/List;
+	public final fun getImage ()Lcom/xemantic/phantasia/api/Image;
+	public final fun getScene ()Ljava/lang/String;
+	public final fun getTime-UwyO8pc ()J
+	public final fun getViewpoint ()Lcom/xemantic/phantasia/api/Viewpoint;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/xemantic/phantasia/api/Look$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/xemantic/phantasia/api/Look$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/xemantic/phantasia/api/Look;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/xemantic/phantasia/api/Look;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/xemantic/phantasia/api/Look$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/xemantic/phantasia/api/LookUpRequest {
+	public static final field Companion Lcom/xemantic/phantasia/api/LookUpRequest$Companion;
+	public fun <init> (Ljava/lang/String;I)V
+	public synthetic fun <init> (Ljava/lang/String;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()I
+	public final fun copy (Ljava/lang/String;I)Lcom/xemantic/phantasia/api/LookUpRequest;
+	public static synthetic fun copy$default (Lcom/xemantic/phantasia/api/LookUpRequest;Ljava/lang/String;IILjava/lang/Object;)Lcom/xemantic/phantasia/api/LookUpRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPage ()I
+	public final fun getQuery ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/xemantic/phantasia/api/LookUpRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/xemantic/phantasia/api/LookUpRequest$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/xemantic/phantasia/api/LookUpRequest;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/xemantic/phantasia/api/LookUpRequest;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/xemantic/phantasia/api/LookUpRequest$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract interface class com/xemantic/phantasia/api/Phantasia {
+	public abstract fun execute (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun execute$default (Lcom/xemantic/phantasia/api/Phantasia;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun export (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun export$default (Lcom/xemantic/phantasia/api/Phantasia;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun keep (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun keep$default (Lcom/xemantic/phantasia/api/Phantasia;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun look (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun lookUp (Ljava/lang/String;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun lookUp$default (Lcom/xemantic/phantasia/api/Phantasia;Ljava/lang/String;ILkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun render-WPi__2c (Ljava/lang/String;Lcom/xemantic/phantasia/api/Viewpoint;JIILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun render-WPi__2c$default (Lcom/xemantic/phantasia/api/Phantasia;Ljava/lang/String;Lcom/xemantic/phantasia/api/Viewpoint;JIILkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun renderViews-WPi__2c (Ljava/util/List;Ljava/lang/String;JIILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun renderViews-WPi__2c$default (Lcom/xemantic/phantasia/api/Phantasia;Ljava/util/List;Ljava/lang/String;JIILkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun scenes (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun scripts (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun scripts$default (Lcom/xemantic/phantasia/api/Phantasia;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun show (Ljava/lang/String;Lcom/xemantic/phantasia/api/Viewpoint;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun show$default (Lcom/xemantic/phantasia/api/Phantasia;Ljava/lang/String;Lcom/xemantic/phantasia/api/Viewpoint;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class com/xemantic/phantasia/api/Phantasia$DefaultImpls {
+	public static synthetic fun execute$default (Lcom/xemantic/phantasia/api/Phantasia;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun export$default (Lcom/xemantic/phantasia/api/Phantasia;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun keep$default (Lcom/xemantic/phantasia/api/Phantasia;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun lookUp$default (Lcom/xemantic/phantasia/api/Phantasia;Ljava/lang/String;ILkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun render-WPi__2c$default (Lcom/xemantic/phantasia/api/Phantasia;Ljava/lang/String;Lcom/xemantic/phantasia/api/Viewpoint;JIILkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun renderViews-WPi__2c$default (Lcom/xemantic/phantasia/api/Phantasia;Ljava/util/List;Ljava/lang/String;JIILkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun scripts$default (Lcom/xemantic/phantasia/api/Phantasia;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun show$default (Lcom/xemantic/phantasia/api/Phantasia;Ljava/lang/String;Lcom/xemantic/phantasia/api/Viewpoint;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class com/xemantic/phantasia/api/PhantasiaKt {
+	public static final fun asOneScript (Ljava/util/List;)Ljava/lang/String;
+}
+
+public final class com/xemantic/phantasia/api/Point {
+	public static final field Companion Lcom/xemantic/phantasia/api/Point$Companion;
+	public fun <init> (DDD)V
+	public final fun component1 ()D
+	public final fun component2 ()D
+	public final fun component3 ()D
+	public final fun copy (DDD)Lcom/xemantic/phantasia/api/Point;
+	public static synthetic fun copy$default (Lcom/xemantic/phantasia/api/Point;DDDILjava/lang/Object;)Lcom/xemantic/phantasia/api/Point;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getX ()D
+	public final fun getY ()D
+	public final fun getZ ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/xemantic/phantasia/api/Point$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/xemantic/phantasia/api/Point$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/xemantic/phantasia/api/Point;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/xemantic/phantasia/api/Point;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/xemantic/phantasia/api/Point$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/xemantic/phantasia/api/RenderRequest {
+	public static final field Companion Lcom/xemantic/phantasia/api/RenderRequest$Companion;
+	public fun <init> ()V
+	public synthetic fun <init> (Ljava/lang/String;Lcom/xemantic/phantasia/api/Viewpoint;JIIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Lcom/xemantic/phantasia/api/Viewpoint;JIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lcom/xemantic/phantasia/api/Viewpoint;
+	public final fun component3-UwyO8pc ()J
+	public final fun component4 ()I
+	public final fun component5 ()I
+	public final fun copy-1Y68eR8 (Ljava/lang/String;Lcom/xemantic/phantasia/api/Viewpoint;JII)Lcom/xemantic/phantasia/api/RenderRequest;
+	public static synthetic fun copy-1Y68eR8$default (Lcom/xemantic/phantasia/api/RenderRequest;Ljava/lang/String;Lcom/xemantic/phantasia/api/Viewpoint;JIIILjava/lang/Object;)Lcom/xemantic/phantasia/api/RenderRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHeight ()I
+	public final fun getScene ()Ljava/lang/String;
+	public final fun getTime-UwyO8pc ()J
+	public final fun getViewpoint ()Lcom/xemantic/phantasia/api/Viewpoint;
+	public final fun getWidth ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/xemantic/phantasia/api/RenderRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/xemantic/phantasia/api/RenderRequest$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/xemantic/phantasia/api/RenderRequest;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/xemantic/phantasia/api/RenderRequest;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/xemantic/phantasia/api/RenderRequest$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/xemantic/phantasia/api/RenderViewsRequest {
+	public static final field Companion Lcom/xemantic/phantasia/api/RenderViewsRequest$Companion;
+	public synthetic fun <init> (Ljava/util/List;Ljava/lang/String;JIIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/lang/String;JIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3-UwyO8pc ()J
+	public final fun component4 ()I
+	public final fun component5 ()I
+	public final fun copy-1Y68eR8 (Ljava/util/List;Ljava/lang/String;JII)Lcom/xemantic/phantasia/api/RenderViewsRequest;
+	public static synthetic fun copy-1Y68eR8$default (Lcom/xemantic/phantasia/api/RenderViewsRequest;Ljava/util/List;Ljava/lang/String;JIIILjava/lang/Object;)Lcom/xemantic/phantasia/api/RenderViewsRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHeight ()I
+	public final fun getScene ()Ljava/lang/String;
+	public final fun getTime-UwyO8pc ()J
+	public final fun getViewpoints ()Ljava/util/List;
+	public final fun getWidth ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/xemantic/phantasia/api/RenderViewsRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/xemantic/phantasia/api/RenderViewsRequest$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/xemantic/phantasia/api/RenderViewsRequest;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/xemantic/phantasia/api/RenderViewsRequest;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/xemantic/phantasia/api/RenderViewsRequest$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/xemantic/phantasia/api/SceneInfo {
+	public static final field Companion Lcom/xemantic/phantasia/api/SceneInfo$Companion;
+	public fun <init> (Ljava/lang/String;Lkotlin/time/Instant;Z)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lkotlin/time/Instant;
+	public final fun component3 ()Z
+	public final fun copy (Ljava/lang/String;Lkotlin/time/Instant;Z)Lcom/xemantic/phantasia/api/SceneInfo;
+	public static synthetic fun copy$default (Lcom/xemantic/phantasia/api/SceneInfo;Ljava/lang/String;Lkotlin/time/Instant;ZILjava/lang/Object;)Lcom/xemantic/phantasia/api/SceneInfo;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getName ()Ljava/lang/String;
+	public final fun getShown ()Z
+	public final fun getUpdated ()Lkotlin/time/Instant;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/xemantic/phantasia/api/SceneInfo$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/xemantic/phantasia/api/SceneInfo$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/xemantic/phantasia/api/SceneInfo;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/xemantic/phantasia/api/SceneInfo;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/xemantic/phantasia/api/SceneInfo$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/xemantic/phantasia/api/SceneRequest {
+	public static final field Companion Lcom/xemantic/phantasia/api/SceneRequest$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/xemantic/phantasia/api/SceneRequest;
+	public static synthetic fun copy$default (Lcom/xemantic/phantasia/api/SceneRequest;Ljava/lang/String;ILjava/lang/Object;)Lcom/xemantic/phantasia/api/SceneRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getScene ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/xemantic/phantasia/api/SceneRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/xemantic/phantasia/api/SceneRequest$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/xemantic/phantasia/api/SceneRequest;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/xemantic/phantasia/api/SceneRequest;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/xemantic/phantasia/api/SceneRequest$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/xemantic/phantasia/api/ShowRequest {
+	public static final field Companion Lcom/xemantic/phantasia/api/ShowRequest$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Lcom/xemantic/phantasia/api/Viewpoint;)V
+	public synthetic fun <init> (Ljava/lang/String;Lcom/xemantic/phantasia/api/Viewpoint;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lcom/xemantic/phantasia/api/Viewpoint;
+	public final fun copy (Ljava/lang/String;Lcom/xemantic/phantasia/api/Viewpoint;)Lcom/xemantic/phantasia/api/ShowRequest;
+	public static synthetic fun copy$default (Lcom/xemantic/phantasia/api/ShowRequest;Ljava/lang/String;Lcom/xemantic/phantasia/api/Viewpoint;ILjava/lang/Object;)Lcom/xemantic/phantasia/api/ShowRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getScene ()Ljava/lang/String;
+	public final fun getViewpoint ()Lcom/xemantic/phantasia/api/Viewpoint;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/xemantic/phantasia/api/ShowRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/xemantic/phantasia/api/ShowRequest$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/xemantic/phantasia/api/ShowRequest;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/xemantic/phantasia/api/ShowRequest;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/xemantic/phantasia/api/ShowRequest$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/xemantic/phantasia/api/Viewpoint {
+	public static final field Companion Lcom/xemantic/phantasia/api/Viewpoint$Companion;
+	public fun <init> (Lcom/xemantic/phantasia/api/Point;Lcom/xemantic/phantasia/api/Point;D)V
+	public synthetic fun <init> (Lcom/xemantic/phantasia/api/Point;Lcom/xemantic/phantasia/api/Point;DILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcom/xemantic/phantasia/api/Point;
+	public final fun component2 ()Lcom/xemantic/phantasia/api/Point;
+	public final fun component3 ()D
+	public final fun copy (Lcom/xemantic/phantasia/api/Point;Lcom/xemantic/phantasia/api/Point;D)Lcom/xemantic/phantasia/api/Viewpoint;
+	public static synthetic fun copy$default (Lcom/xemantic/phantasia/api/Viewpoint;Lcom/xemantic/phantasia/api/Point;Lcom/xemantic/phantasia/api/Point;DILjava/lang/Object;)Lcom/xemantic/phantasia/api/Viewpoint;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEye ()Lcom/xemantic/phantasia/api/Point;
+	public final fun getFieldOfView ()D
+	public final fun getTarget ()Lcom/xemantic/phantasia/api/Point;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/xemantic/phantasia/api/Viewpoint$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/xemantic/phantasia/api/Viewpoint$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/xemantic/phantasia/api/Viewpoint;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/xemantic/phantasia/api/Viewpoint;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/xemantic/phantasia/api/Viewpoint$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+

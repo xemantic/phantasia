@@ -21,7 +21,13 @@ pluginManagement {
 }
 
 include(
+    "phantasia-api",
     "phantasia-core",
     "phantasia-filament",
+    "phantasia-server",
+    "phantasia-cli",
+    "phantasia-export",
+    "phantasia-player",
+    "phantasia-scenes",
     "phantasia-demo-desktop"
 )

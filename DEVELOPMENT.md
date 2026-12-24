@@ -42,6 +42,13 @@ then apply the staged changes with:
 > and to keep the `kotlinTarget` and `javaTarget` version constants,
 > which have no `version.ref` and would otherwise be removed as unused.
 
+## Scripts of scenes in the IDE
+
+IntelliJ IDEA warns that the scripts of `phantasia-scenes` are not supposed to be inside a source root, and ignored by the compilation, which they are not.
+It does not take the arguments of the compiler from Gradle for this, so silence it in
+`Settings` → `Build, Execution, Deployment` → `Compiler` → `Kotlin Compiler`,
+by adding `-Xallow-any-scripts-in-source-roots` to `Additional command line parameters`.
+
 ## Documentation conventions
 
 All the Markdown files in this project are authored with

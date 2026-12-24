@@ -37,6 +37,10 @@ see [DEVELOPMENT.md](DEVELOPMENT.md#markdown-soft-wrapping-in-the-ide) for how t
 - A backtick-quoted identifier (e.g. a test name) must not contain CR, LF, or any of ``` ` \ < > [ ] / . : ; * ? " | , # ( ) & ~ @ $ { } ```.
   The JVM accepts most of them, but Native and JS reject them with `Name contains illegal characters: …`, so the strict rules govern — keep to alphanumerics, `_`, `-`, space and `!`.
 
+- Use `openrndr-math` (`Vector3`, `Matrix44`, …) for vector arithmetic, instead of vector types of our own.
+  It is published, as `openrndr-shape` is, for JVM, JS and Wasm/JS only (checked with 0.5.0), so a module depending on it has no native targets,
+  which is why `phantasia-api`, shared with the native command line tool, has a plain `Point` with no arithmetic.
+
 ### Tests
 
 - **Write the failing test first.**
@@ -75,16 +79,48 @@ see [DEVELOPMENT.md](DEVELOPMENT.md#markdown-soft-wrapping-in-the-ide) for how t
   the version-catalog-update plugin is not configuration-cache compatible yet; the task still updates `libs.versions.toml` correctly, so ignore the warning.
 - ABI validation uses the Kotlin Gradle plugin's built-in `abiValidation()`, not the standalone binary-compatibility-validator plugin, so `apiDump` / `apiCheck` do not exist —
   after an intended public API change run `./gradlew updateKotlinAbi`, which rewrites both `api/*.api` (JVM) and `api/*.klib.api` (all non-JVM targets); `check` runs `checkKotlinAbi`.
+  Run the two in separate Gradle invocations: in a single one they fail with `Property has implicit dependency`, as neither task declares the other.
 
 - A Kotlin Gradle plugin applied by a module (`kotlin.jvm`, `kotlin.multiplatform`) has to be declared with `apply false` in the root `build.gradle.kts`:
   `build-logic` already puts the Kotlin Gradle plugin on the classpath, so a module requesting it with a version on its own fails with
   `the plugin is already on the classpath with an unknown version`.
-- filament-kmp publishes no `macosArm64` target (checked with 0.12.1), so `phantasia-filament` has none, although `phantasia-core` does:
-  Metal on macOS is reached through the JVM target.
+- filament-kmp publishes no `macosArm64` target (checked with 0.12.1): Metal on macOS is reached through the JVM target.
+- `Renderer.readPixels` gives the rows from the top with Metal, but from the bottom with OpenGL, hence `flipped` in `renderOffscreen`.
+- `MaterialBuilder.build()` of `filamat` tells only whether a shader compiled, printing the reason from native code,
+  where the JVM cannot read it: hence `explain` compiles a broken one again in a process of its own.
+- Filament shortens the names of shader parameters for OpenGL and WebGL by replacing plain text, so a parameter `high` broke the keyword `highp`,
+  which only the browser told: hence `generateDebugInfo` in `ShaderSource.build`. That a shader compiles on the JVM does not mean that WebGL takes it.
+- A scene goes to the web as Wasm, never as Kotlin/JS: there `3 is Double`, and `"${1.0}"` is `1`, so a script makes other shaders than the ones compiled ahead on the JVM.
+- An export runs Binaryen with `--one-caller-inline-max-function-size`: the defaults of the Kotlin Gradle plugin made a simulation in a script 4 times slower,
+  by inlining a function called once into code V8 never optimizes. Measure `butterfly-tea-house.kts` in a browser after changing the options.
+- `binaryen` in `libs.versions.toml` is excluded from `versionCatalogUpdate`: take the version the Kotlin Gradle plugin downloads to `~/.gradle/binaryen`.
+  It is a native program, so a distribution of `phantasia-server` exports only on the platform it was built on.
+- `installDist` of `phantasia-server` replaces the jars under a running server, which the `phantasia` command of a developer might have started: test with `distZip` and another `--socket`.
+- Every GLSL swizzle is legal, also `.q`, so misspelling a component might compile: check a shader by its picture too.
+- `0.0 == -0.0` is `false` between two `Vector3`, being a data class, and so are its `equals` and a `Set` of them:
+  compare points by the length of their difference.
 - A failed precondition of Filament aborts the process instead of throwing, so a test run ends with exit value 134, and the reason only in its output:
   met with an engine used from another thread than its own, or destroyed before what was made with it.
 - A test of `phantasia-filament` creates its engine with `Backend.NOOP`, as the machines of the workflows have no graphics card.
   One asserting on pixels returns early anywhere but on macOS, so it never runs in the workflows: run `jvmTest` on a Mac after a change to what is drawn.
+- On macOS a frame rendered right after `NativeSurface(canvas)` aborts the process with `Could not obtain drawable`, depending on timing:
+  filament-kmp (0.12.1) attaches the Metal layer asynchronously, see `awaitAttached` in `phantasia-server`.
+  A window hidden and shown again keeps its surface, so reuse one instead of opening another.
+- The HTTP client of Ktor CIO gives up after 15 seconds by default, which the first script on a busy machine takes: set `requestTimeout = 0`, also in tests.
+- The mock engine of Ktor refuses a request with `unixSocket`, hence the optional `socket` of `RemotePhantasia`.
+- Linking `phantasia-cli` for release takes about a minute: while working on it, run `macosArm64Test` only.
+- Put a new scene in `phantasia-scenes/drafts`, not in the root, where the IDE resolves nothing. Only `phantasia-scenes/examples` is compiled by the build:
+  as a plain script, so stricter than the server, which imports the DSL on its own, and accepts a `const val`.
+- `skills/phantasia` is all an agent using phantasia knows: change it together with the DSL, the commands, or how they behave, and execute the examples in it.
+- The triangulation of `openrndr-shape` gives triangles with all three corners in a line, so a check of what a mesh faces has to skip the ones without an area.
+- In the shaders of Filament `getWorldCameraPosition()` is not in the space of `getUserWorldPosition()`: only `getWorldViewVector()` tells where the eye is.
+- `ColorRGBa` of OPENRNDR, which `Color` is, made of three fractions is of linear light, while the one of a hexadecimal number, or of three integers, is of sRGB:
+  read its components by `linear` or `srgb`, never `r`, `g`, `b` directly.
+- `simplex13` of `orx-shader-phrases` (0.5.0) closes its `#ifndef` before its last brace, so having it twice in a shader does not compile.
+- `xemantic-kotlin-introspection` (0.1.0) searches classes only, and knows a function outside of a class only by its file, as `SurfaceKt.surface`: hence the index in `Library`.
+- What a script can use besides the DSL is the bundle `orx` in `libs.versions.toml`: the server, the export and `phantasia-scenes` have to have the same, or a scene works only in some of them.
+- A lambda of a script, like a `Movement`, is called long after the session of the script was closed, for each frame, and can throw: hence the `catch` around rendering in the window.
+- `installDist` replaces the jars of a server which is running from there: work with another one, started with `--socket`, as the one of the user loses all its scenes when it is restarted.
 - The Gradle configuration cache is enabled (`gradle.properties`), so a task action (`doLast { … }`) must not call a function declared in the build script — the script object is not serializable.
   Inline the logic or move the helper into `buildSrc` / an included build, and register tasks with `tasks.register(...)` rather than the `by tasks.registering` delegate.
 - A `Regex` used with `matches()` in `commonMain` must be explicitly anchored (`^(?:a|b)$`) when it contains a top-level alternation:

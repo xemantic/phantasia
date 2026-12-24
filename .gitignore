@@ -43,3 +43,6 @@ bin/
 .DS_Store
 
 /*.hprof
+
+### Phantasia ###
+/phantasia-scenes/drafts/
